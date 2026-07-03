@@ -1,0 +1,102 @@
+﻿@page "/Manage_ShareTypes/{PropertyId}/{PropertTypeId}"
+
+
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back"> <i class="fa-solid fa-arrow-left fs-5"></i></button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Manage Share Types</h5>
+</div>
+
+<div class="page_content">
+
+<!-- Share Types-->
+
+    <div class="custom-card mb-3">
+        <div class="d-flex justify-content-between align-items-baseline" data-bs-toggle="collapse" data-bs-target="#roomType">
+            <h6 class="fs-6 m-0">Selec Room Type</h6>
+            <span class="select-all"><i class="bi bi-chevron-down"></i></span>
+        </div>
+        <div id="roomType" class="collapse">
+
+        @if (!IsShareTypeEdit)
+        {
+            <button type="button" class="edit-btn" @onclick="() => IsShareTypeEdit = true">
+                Edit
+            </button>
+        }
+        else
+        {
+            <button type="button" class="edit-btn" @onclick="SaveManageShareTypes">
+                Save
+            </button>
+        }
+            <div class="row mt-3">
+                @foreach (var items in ShareTypeList)
+                {
+                    <div class="col-6">
+
+                        <div class="d-flex align-items-center">
+                            <div class="d-flex gap-1">
+                            <input type="checkbox" class="form-check" disabled="@(!IsShareTypeEdit)" checked="@(items.IsSelected == true)" @onchange="@(() => OnshareTypeCheck(items))" />
+                                <label class="" style="width:60px;">@items.SHARING_TYPE Share</label>
+                            </div>
+                            @if (items.IsSelected)
+                            {
+                                <input type="number"
+                                       class="form-control"
+                                       placeholder="₹ 00.00"
+                                   disabled="@(!IsShareTypeEdit)"
+                                       @bind="items.Cost" />
+                            }
+                        </div>
+
+                    </div>
+
+
+                }
+            </div>
+            @if (ShowRoomCostError && ShareTypeList.Any(x => x.IsSelected && (x.Cost == null || x.Cost <= 0)))
+            {
+                <div class="validation-message">Enter valid cost for selected room type</div>
+            }
+        </div>
+        @if (ShowRoomTypeError)
+        {
+            <div class="validation-message">Select at least one room type</div>
+        }
+    </div>
+
+    <div class="custom-card mb-3">
+        <div class="d-flex justify-content-between align-items-baseline" data-bs-toggle="collapse" data-bs-target="#aminities">
+            <h6 class="fs-6 m-0">Select Aminities</h6>
+            <span class="select-all"><i class="bi bi-chevron-down"></i></span>
+        </div>
+        <div id="aminities" class="collapse">
+        @if (!IsAmenityEdit)
+        {
+            <button type="button" class="edit-btn" @onclick="() => IsAmenityEdit = true">
+                Edit
+            </button>
+        }
+        else
+        {
+            <button type="button" class="edit-btn" @onclick="SaveManageShareTypes">
+                Save
+            </button>
+        }
+            <div class="row mt-2">
+                @foreach (var items in AmenityList)
+                {
+                    <div class="col-6">
+                        <div class="form-check d-flex">
+                        <input type="checkbox" class="form-check-input me-3" disabled="@(!IsAmenityEdit)" @bind="items.IsSelected" />
+                            <label for="wifi">@items.AMENITY_NAME</label>
+                        </div>
+                    </div>
+                }
+
+
+            </div>
+        </div>
+    </div>
+
+</div>

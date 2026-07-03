@@ -1,0 +1,120 @@
+﻿@page "/Partner_Documents/{GroupId?}/{PartnerTYPID?}"
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5" ></i>
+    </button>
+   
+        <h5 class="w-100 text-center m-0 fw-semibold">Property Documents</h5>
+   
+</div>
+
+
+<div class="page_content">
+     <EditForm Model="@bankdetailvm" OnvalidSubmit="@SaveRes">
+        <DataAnnotationsValidator />
+    <!-- Basic Details -->
+    @* <div class="custom-card mb-3">
+        <h6 class="fs-6 mb-3">What's Your outlet-type?</h6>
+        <p class="text-muted fs-8 mb-2">
+            This determines whether Lampose or you pay GST on the items sold.
+        </p>
+
+        <button class="location-btn mt-1">
+            Choose Your Outlet Type &nbsp; <i class="bi bi-arrow-right"></i>
+        </button>
+    </div> *@
+
+    <!-- Basic Details -->
+    <div class="custom-card mb-3">
+        <h6 class="fs-6 mb-3">Enter PAN & GSTIN Details</h6>
+        
+            <div class="input-info mb-2">
+            <label class="in-lbl fs-8">Enter PAN Number</label>
+                <input class="form-control" placeholder="Business/Owner PAN *" @bind="PropertyMasterVM.PAN" />
+                <ValidationMessage For="(() => validationsProperty.PAN)"></ValidationMessage>
+
+            </div>
+
+            <div class="input-info mb-2">
+            <label class="in-lbl fs-8">Enter GSTIN Number</label>
+                <input class="form-control" placeholder="GSTIN" @bind="PropertyMasterVM.GST_NUMBER" />
+                <ValidationMessage For="(() => validationsProperty.GST_NUMBER)"></ValidationMessage>
+            </div>
+     
+    </div>
+
+    <!-- Basic Details -->
+    <div class="custom-card mb-3">
+        <h6 class="fs-6 mb-1">Official Bank Details</h6>
+        <p class="text-muted fs-8 mb-3">
+            Payments from Lampose will be credited here
+        </p>
+        <div class="input-info mb-2">
+            <label class="in-lbl fs-8"> Holder Name </label>
+            <input class="form-control" placeholder="Holder Name *" @bind=bankdetailvm.ACCOUNT_HOLDER_NAME />
+            <ValidationMessage For="(() => bankdetailvm.ACCOUNT_HOLDER_NAME)"></ValidationMessage>
+
+        </div>
+        <div class="input-info mb-2">
+            <label class="in-lbl fs-8"> Bank Name </label>
+            <input class="form-control" placeholder="Bank Name *" @bind=bankdetailvm.BANK_NAME />
+            <ValidationMessage For="(() => bankdetailvm.BANK_NAME)"></ValidationMessage>
+        </div>
+        <div class="input-info mb-2">
+            <label class="in-lbl fs-8">Enter IFSC_CODE</label>
+            <input class="form-control" placeholder="Bank IFSC Code *" @bind=bankdetailvm.IFSC_CODE />
+            <ValidationMessage For="(() => bankdetailvm.IFSC_CODE)"></ValidationMessage>
+        </div>
+
+        <div class="input-info mb-2">
+            <label class="in-lbl fs-8">EnterBank Account Number</label>
+            <input class="form-control" placeholder="Bank Account Number" @bind=bankdetailvm.ACCOUNT_NUMBER />
+            <ValidationMessage For="(() => bankdetailvm.ACCOUNT_NUMBER)"></ValidationMessage>
+        </div>
+    </div>
+
+
+
+
+    
+        <!-- Basic Details -->
+        <div class="custom-card mb-3">
+            <h6 class="fs-6 mb-2">Registration Certificate</h6>
+
+            <label class="color-dgblue mb-2 fs-7 "><b>Requirments:</b></label>
+            <ValidationMessage For="(() => validationsProperty.RegistrationNo)"></ValidationMessage>
+
+            @* <ul class="list-data mb-4">
+                <li> The FSSAI certificate should either <b> match the name </b> of the restaurant or the owner.</li>
+                <li> The address on FSSAI certificate should <b> match the address</b> of the restaurant.</li>
+                <li> The FSSAI certificate <b>should not be expiring </b> before 30 days..</li>
+            </ul> *@
+
+
+
+
+
+            <div class="input-info mb-2">
+                @* <label class="in-lbl fs-8">Mobile Number</label> *@
+                <input class="form-control mb-2" placeholder="Enter Registration Number" @bind="PropertyMasterVM.RegistrationNo" />
+                <p class="fs-7 text-muted">Registration Number unavailable/expired? <a class="color-dgblue">Click here</a></p>
+            </div>
+        </div>
+ 
+
+    <button class="btn btn-bg-green" type="submit">Proceed</button>
+    </EditForm>
+
+
+
+</div>
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+</style>
+

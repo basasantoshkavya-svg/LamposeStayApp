@@ -1,0 +1,1274 @@
+﻿@inject IJSRuntime JS
+@implements IDisposable
+
+@* Add this to wwwroot/index.html (Blazor WASM) or _Host.cshtml (Blazor Server), before </body>: *@
+
+@* <script>
+    function getEditorContent(id) {
+        return document.getElementById(id).innerHTML;
+    }
+</script> *@
+
+<div class="word-editor-container" @onclick="HandleContainerClick">
+    <!-- Toolbar -->
+    <div class="word-toolbar">
+        <!-- Font Section -->
+        <div class="toolbar-group font-section">
+            <!-- Font Family -->
+            <select @onchange="@(e => FormatWithValue("fontName", e.Value?.ToString()))" class="font-family-dropdown">
+                <option value="Calibri">Calibri (Body)</option>
+                <option value="Arial">Arial</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Verdana">Verdana</option>
+            </select>
+
+            <!-- Font Size -->
+            <div class="font-size-group">
+                <select @onchange="@(e => FormatWithValue("fontSize", e.Value?.ToString()))" class="font-size-dropdown">
+                    <option value="1">8</option>
+                    <option value="2">9</option>
+                    <option value="3">10</option>
+                    <option value="4">11</option>
+                    <option value="5">12</option>
+                    <option value="6">14</option>
+                    <option value="7">18</option>
+                </select>
+            </div>
+
+            <!-- Text Style Controls -->
+            <div class="format-group">
+                <button @onclick="@(() => Format("bold"))" class="word-btn @(activeFormats.Contains("bold") ? "active" : "")">
+                    <i class="fa fa-bold"></i>
+                </button>
+                <button @onclick="@(() => Format("italic"))" class="word-btn @(activeFormats.Contains("italic") ? "active" : "")">
+                    <i class="fa fa-italic"></i>
+                </button>
+                <button @onclick="@(() => Format("underline"))" class="word-btn @(activeFormats.Contains("underline") ? "active" : "")">
+                    <i class="fa fa-underline"></i>
+                </button>
+                <button @onclick="@(() => Format("strikeThrough"))" class="word-btn @(activeFormats.Contains("strikeThrough") ? "active" : "")">
+                    <i class="fa fa-strikethrough"></i>
+                </button>
+                <button @onclick="@(() => Format("subscript"))" class="word-btn @(activeFormats.Contains("subscript") ? "active" : "")">
+                    <i class="fa fa-subscript"></i>
+                </button>
+                <button @onclick="@(() => Format("superscript"))" class="word-btn @(activeFormats.Contains("superscript") ? "active" : "")">
+                    <i class="fa fa-superscript"></i>
+                </button>
+            </div>
+
+            <!-- Text Colors -->
+            <div class="format-group">
+                <div class="color-dropdown-container">
+                    <button @onclick:stopPropagation="true" @onclick="ToggleFontColorPalette" class="word-btn text-color">
+                        <div class="btn-with-indicator">
+                            <i class="fa fa-font"></i>
+                            <div class="color-indicator-bottom" style="background-color: @currentFontColor;"></div>
+                        </div>
+                    </button>
+                    @if (showFontColorPalette)
+                    {
+                        <div class="color-palette" @onclick:stopPropagation="true">
+                            <div class="palette-section">
+                                <div class="palette-title">Theme Colors</div>
+                                <div class="color-grid">
+                                    @foreach (var color in themeColors)
+                                    {
+                                        <div class="color-item" style="background-color: @color;" @onclick="() => ApplyFontColor(color)"></div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="palette-section">
+                                <div class="palette-title">Standard Colors</div>
+                                <div class="color-grid">
+                                    @foreach (var color in standardColors)
+                                    {
+                                        <div class="color-item" style="background-color: @color;" @onclick="() => ApplyFontColor(color)"></div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="color-dropdown-container">
+                    <button @onclick:stopPropagation="true" @onclick="ToggleHighlightColorPalette" class="word-btn highlight-color">
+                        <div class="btn-with-indicator">
+                            <i class="fa fa-paint-brush"></i>
+                            <div class="color-indicator-bottom" style="background-color: @currentHighlightColor;"></div>
+                        </div>
+                    </button>
+                    @if (showHighlightColorPalette)
+                    {
+                        <div class="color-palette" @onclick:stopPropagation="true">
+                            <div class="palette-section">
+                                <div class="palette-title">Theme Colors</div>
+                                <div class="color-grid">
+                                    @foreach (var color in themeColors)
+                                    {
+                                        <div class="color-item" style="background-color: @color;" @onclick="() => ApplyHighlightColor(color)"></div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="palette-section">
+                                <div class="palette-title">Standard Colors</div>
+                                <div class="color-grid">
+                                    @foreach (var color in standardColors)
+                                    {
+                                        <div class="color-item" style="background-color: @color;" @onclick="() => ApplyHighlightColor(color)"></div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="section-label">Font</div>
+        </div>
+
+        <!-- Paragraph Section -->
+        <div class="toolbar-group paragraph-section">
+            <!-- Lists -->
+            <div class="format-group">
+                <button @onclick="@(() => Format("insertUnorderedList"))" class="word-btn @(activeFormats.Contains("insertUnorderedList") ? "active" : "")">
+                    <i class="fa fa-list-ul"></i>
+                </button>
+                <button @onclick="@(() => Format("insertOrderedList"))" class="word-btn @(activeFormats.Contains("insertOrderedList") ? "active" : "")">
+                    <i class="fa fa-list-ol"></i>
+                </button>
+            </div>
+
+            <!-- Indentation -->
+            <div class="format-group">
+                <button @onclick="@(() => Format("outdent"))" class="word-btn">
+                    <i class="fa fa-outdent"></i>
+                </button>
+                <button @onclick="@(() => Format("indent"))" class="word-btn">
+                    <i class="fa fa-indent"></i>
+                </button>
+            </div>
+
+            <!-- Alignment -->
+            <div class="format-group">
+                <button @onclick="@(() => Format("justifyLeft"))" class="word-btn @(activeFormats.Contains("justifyLeft") ? "active" : "")">
+                    <i class="fa fa-align-left"></i>
+                </button>
+                <button @onclick="@(() => Format("justifyCenter"))" class="word-btn @(activeFormats.Contains("justifyCenter") ? "active" : "")">
+                    <i class="fa fa-align-center"></i>
+                </button>
+                <button @onclick="@(() => Format("justifyRight"))" class="word-btn @(activeFormats.Contains("justifyRight") ? "active" : "")">
+                    <i class="fa fa-align-right"></i>
+                </button>
+                <button @onclick="@(() => Format("justifyFull"))" class="word-btn @(activeFormats.Contains("justifyFull") ? "active" : "")">
+                    <i class="fa fa-align-justify"></i>
+                </button>
+            </div>
+
+            <!-- Insert Image -->
+            <div class="format-group">
+                <InputFile id="@($"img-upload-{editorId}")" OnChange="UploadImage" style="display:none" accept="image/*" />
+                <button @onclick="BrowseImage" class="word-btn" title="Insert Image">
+                    <i class="fa fa-image"></i>
+                </button>
+            </div>
+
+            <!-- Add Link buttons after the alignment group -->
+            <div class="format-group">
+                <button @onclick="CreateLink" class="word-btn @(activeFormats.Contains("createLink") ? "active" : "")" title="Insert Link">
+                    <i class="fa fa-link"></i>
+                </button>
+                <button @onclick="RemoveLink" class="word-btn" title="Remove Link">
+                    <i class="fa fa-unlink"></i>
+                </button>
+            </div>
+
+            <div class="section-label">Paragraph</div>
+        </div>
+        <!-- Error message display -->
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="error-message">@errorMessage</div>
+        }
+    </div>
+
+   
+    <!-- Editable Content -->
+    <div class="editor-wrapper">
+        <div id="@editorId"
+             contenteditable="true"
+             class="editor"
+             @ref="editorRef"
+             @onmouseup="CheckActiveFormats"
+             @onkeyup="CheckActiveFormats"
+             @oninput="UpdateValue">
+        </div>
+    </div>
+
+    <!-- Resize handles container - adding this to ensure proper positioning -->
+    
+</div>
+
+<!-- Link dialog popup -->
+<div class="link-dialog @(showLinkDialog ? "show" : "")" @onclick:stopPropagation="true">
+    <div class="link-dialog-content">
+        <h3>Insert Link</h3>
+        <div class="link-form-group">
+            <label for="link-url">URL:</label>
+            <input type="text" id="link-url" @bind="linkUrl" placeholder="https://example.com" />
+        </div>
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="error-message">@errorMessage</div>
+        }
+        <div class="link-form-group">
+            <label for="link-text">Text:</label>
+            <input type="text" id="link-text" disabled value="@linkText" placeholder="Link text" />
+        </div>
+        <div class="link-dialog-buttons">
+            <button @onclick="ApplyLink" class="link-dialog-btn primary">Insert</button>
+            <button @onclick="CancelLink" class="link-dialog-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+@code {
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public int MaxImageSize { get; set; } = 5 * 1024 * 1024; // 5MB default
+
+    private ElementReference editorRef;
+    private string editorId;
+    private bool showFontColorPalette = false;
+    private bool showHighlightColorPalette = false;
+    private string currentFontColor = "#000000";
+    private string currentHighlightColor = "transparent";
+    private HashSet<string> activeFormats = new HashSet<string>();
+    private string? errorMessage;
+    private DotNetObjectReference<SsRichTextEditor>? objRef;
+
+    // Add these properties to your class
+    private bool showLinkDialog = false;
+    private string linkUrl = "";
+    private string linkText = "";
+    private string? selectedText = null;
+
+    // Commands that can be toggled/active
+    private readonly string[] toggleCommands = new[] {
+        "bold", "italic", "underline", "strikeThrough",
+        "subscript", "superscript", "insertUnorderedList",
+        "insertOrderedList", "justifyLeft", "justifyCenter",
+        "justifyRight", "justifyFull","createLink"
+    };
+
+    // Color palettes similar to MS Word
+    private string[] themeColors = new[]
+    {
+        "#FFFFFF", "#000000", "#E7E6E6", "#44546A", "#4472C4",
+        "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47"
+    };
+
+    private string[] standardColors = new[]
+    {
+        "#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF",
+        "#00FFFF", "#800000", "#008000", "#000080", "#808000",
+        "#800080", "#008080", "#C00000", "#00C000", "#0000C0"
+    };
+
+    protected override void OnInitialized()
+    {
+        // Ensure new unique ID every time component is used
+        editorId = $"editor-{Guid.NewGuid().ToString("N")}";
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            objRef = DotNetObjectReference.Create(this);
+
+            if (!string.IsNullOrEmpty(Value))
+            {
+                await JS.InvokeVoidAsync("eval", $"document.getElementById('{editorId}').innerHTML = `{Value.Replace("`", "\\`").Replace("\n", "\\n")}`");
+            }
+
+            // Register general editor functions
+            await JS.InvokeVoidAsync("eval", @"
+                window.getEditorContent = function(id) {
+                    return document.getElementById(id).innerHTML;
+                };
+
+                window.isCommandActive = function(command) {
+                    return document.queryCommandState(command);
+                };
+
+                window.getCurrentFontColor = function() {
+                    return document.queryCommandValue('foreColor');
+                };
+
+                window.getCurrentHighlightColor = function() {
+                    return document.queryCommandValue('hiliteColor');
+                };
+            ");
+
+            // Register completely revised image handling
+            await JS.InvokeVoidAsync("eval", @"
+                window.setupImageHandling = function(editorId, dotnetRef) {
+                    const editor = document.getElementById(editorId);
+                    let selectedImage = null;
+
+                    // Create container for resize handles inside the editor
+                    const handlesContainer = document.createElement('div');
+                    handlesContainer.className = 'resize-handles-container';
+                    handlesContainer.style.position = 'absolute';
+                    handlesContainer.style.top = '0';
+                    handlesContainer.style.left = '0';
+                    handlesContainer.style.width = '0';
+                    handlesContainer.style.height = '0';
+                    handlesContainer.style.overflow = 'visible';
+                    handlesContainer.style.pointerEvents = 'none';
+                    editor.parentElement.appendChild(handlesContainer);
+
+                    const createResizeHandles = () => {
+                        // Clear any existing handles
+                        handlesContainer.innerHTML = '';
+
+                        // Create all eight handles
+                        const positions = [
+                            {name: 'nw', cursor: 'nw-resize'},
+                            {name: 'n', cursor: 'n-resize'},
+                            {name: 'ne', cursor: 'ne-resize'},
+                            {name: 'e', cursor: 'e-resize'},
+                            {name: 'se', cursor: 'se-resize'},
+                            {name: 's', cursor: 's-resize'},
+                            {name: 'sw', cursor: 'sw-resize'},
+                            {name: 'w', cursor: 'w-resize'}
+                        ];
+
+                        positions.forEach(pos => {
+                            const handle = document.createElement('div');
+                            handle.className = `resize-handle resize-${pos.name}`;
+                            handle.style.width = '10px';
+                            handle.style.height = '10px';
+                            handle.style.backgroundColor = '#0078d7';
+                            handle.style.border = '1px solid white';
+                            handle.style.borderRadius = '50%';
+                            handle.style.position = 'absolute';
+                            handle.style.cursor = pos.cursor;
+                            handle.style.display = 'none';
+                            handle.style.zIndex = '1000';
+                            handle.style.pointerEvents = 'auto';
+                            handle.setAttribute('data-position', pos.name);
+                            handlesContainer.appendChild(handle);
+
+                            // Add resize event handler
+                            handle.addEventListener('mousedown', (e) => startResize(e, pos.name));
+                        });
+                    };
+
+                    // Create handles on initialization
+                    createResizeHandles();
+
+                    // Process all images to make them selectable
+                    const makeImagesSelectable = () => {
+                        const images = editor.querySelectorAll('img:not([data-selectable])');
+                        images.forEach(img => {
+                            img.setAttribute('data-selectable', 'true');
+                            img.style.cursor = 'pointer';
+                            img.style.maxWidth = '100%';
+
+                            img.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                selectImage(img);
+                            });
+
+                            img.addEventListener('dragstart', (e) => {
+                                e.dataTransfer.setData('text/plain', 'image');
+
+                                // Use a blank image for the drag ghost
+                                const canvas = document.createElement('canvas');
+                                canvas.width = 1;
+                                canvas.height = 1;
+                                e.dataTransfer.setDragImage(canvas, 0, 0);
+
+                                // Mark this image as the one being dragged
+                                selectImage(img);
+                            });
+                        });
+                    };
+
+                    // Watch for new images
+                    const observer = new MutationObserver(mutations => {
+                        mutations.forEach(mutation => {
+                            if (mutation.type === 'childList') {
+                                makeImagesSelectable();
+                            }
+                        });
+                    });
+
+                    observer.observe(editor, { childList: true, subtree: true });
+
+                    // Initial processing of existing images
+                    makeImagesSelectable();
+
+                    // Handler for clicking in the editor (deselect when clicking outside an image)
+                    editor.addEventListener('click', (e) => {
+                        if (e.target === editor) {
+                            deselectImage();
+                        }
+                    });
+
+                    // Select an image and show its resize handles
+                    function selectImage(img) {
+                        // Deselect any currently selected image
+                        deselectImage();
+
+                        // Mark this image as selected
+                        selectedImage = img;
+                        img.classList.add('selected-image');
+
+                        // Show and position resize handles
+                        positionResizeHandles();
+                    }
+
+                    // Deselect the current image and hide resize handles
+                    function deselectImage() {
+                        if (selectedImage) {
+                            selectedImage.classList.remove('selected-image');
+                            selectedImage = null;
+
+                            // Hide all handles
+                            const handles = handlesContainer.querySelectorAll('.resize-handle');
+                            handles.forEach(handle => {
+                                handle.style.display = 'none';
+                            });
+                        }
+                    }
+
+                    // Position resize handles around the selected image
+                    function positionResizeHandles() {
+                        if (!selectedImage) return;
+
+                        // Get position relative to the editor
+                        const editorRect = editor.getBoundingClientRect();
+                        const imgRect = selectedImage.getBoundingClientRect();
+
+                        // Calculate absolute position considering scroll
+                        const top = imgRect.top - editorRect.top + editor.parentElement.scrollTop;
+                        const left = imgRect.left - editorRect.left + editor.parentElement.scrollLeft;
+                        const width = imgRect.width;
+                        const height = imgRect.height;
+
+                        // Position each handle
+                        const handles = handlesContainer.querySelectorAll('.resize-handle');
+                        handles.forEach(handle => {
+                            const pos = handle.getAttribute('data-position');
+                            handle.style.display = 'block';
+
+                            // Set positions based on handle type
+                            if (pos === 'nw') {
+                                handle.style.top = (top - 5) + 'px';
+                                handle.style.left = (left - 5) + 'px';
+                            } else if (pos === 'n') {
+                                handle.style.top = (top - 5) + 'px';
+                                handle.style.left = (left + width/2 - 5) + 'px';
+                            } else if (pos === 'ne') {
+                                handle.style.top = (top - 5) + 'px';
+                                handle.style.left = (left + width - 5) + 'px';
+                            } else if (pos === 'e') {
+                                handle.style.top = (top + height/2 - 5) + 'px';
+                                handle.style.left = (left + width - 5) + 'px';
+                            } else if (pos === 'se') {
+                                handle.style.top = (top + height - 5) + 'px';
+                                handle.style.left = (left + width - 5) + 'px';
+                            } else if (pos === 's') {
+                                handle.style.top = (top + height - 5) + 'px';
+                                handle.style.left = (left + width/2 - 5) + 'px';
+                            } else if (pos === 'sw') {
+                                handle.style.top = (top + height - 5) + 'px';
+                                handle.style.left = (left - 5) + 'px';
+                            } else if (pos === 'w') {
+                                handle.style.top = (top + height/2 - 5) + 'px';
+                                handle.style.left = (left - 5) + 'px';
+                            }
+                        });
+                    }
+
+                    // Start the resize operation
+                    function startResize(e, position) {
+                        if (!selectedImage) return;
+
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        // Record starting sizes and positions
+                        const startX = e.clientX;
+                        const startY = e.clientY;
+                        const startWidth = selectedImage.offsetWidth;
+                        const startHeight = selectedImage.offsetHeight;
+                        const aspectRatio = startWidth / startHeight;
+
+                        // Handle resize move
+                        function resize(moveEvent) {
+                            moveEvent.preventDefault();
+
+                            // Calculate size changes
+                            const dx = moveEvent.clientX - startX;
+                            const dy = moveEvent.clientY - startY;
+
+                            // Apply changes based on which handle was dragged
+                            let newWidth = startWidth;
+                            let newHeight = startHeight;
+
+                            if (position.includes('e')) {
+                                newWidth = Math.max(20, startWidth + dx);
+                            } else if (position.includes('w')) {
+                                newWidth = Math.max(20, startWidth - dx);
+                            }
+
+                            if (position.includes('s')) {
+                                newHeight = Math.max(20, startHeight + dy);
+                            } else if (position.includes('n')) {
+                                newHeight = Math.max(20, startHeight - dy);
+                            }
+
+                            // Maintain aspect ratio if shift is held
+                            if (moveEvent.shiftKey) {
+                                if (position.includes('e') || position.includes('w')) {
+                                    newHeight = newWidth / aspectRatio;
+                                } else {
+                                    newWidth = newHeight * aspectRatio;
+                                }
+                            }
+
+                            // Apply new size
+                            selectedImage.style.width = newWidth + 'px';
+                            selectedImage.style.height = 'auto'; // Maintain aspect ratio
+
+                            // Reposition handles
+                            positionResizeHandles();
+                        }
+
+                        // End resize operation
+                        function endResize() {
+                            document.removeEventListener('mousemove', resize);
+                            document.removeEventListener('mouseup', endResize);
+
+                            // Notify Blazor of content change
+                            dotnetRef.invokeMethodAsync('UpdateEditorContent');
+                        }
+
+                        // Add temporary event listeners
+                        document.addEventListener('mousemove', resize);
+                        document.addEventListener('mouseup', endResize);
+                    }
+
+                    // Update handle positions on scroll
+                    editor.parentElement.addEventListener('scroll', () => {
+                        if (selectedImage) {
+                            positionResizeHandles();
+                        }
+                    });
+
+                    // Update handle positions on window resize
+                    window.addEventListener('resize', () => {
+                        if (selectedImage) {
+                            positionResizeHandles();
+                        }
+                    });
+
+                    // Return a cleanup function
+                    return function() {
+                        observer.disconnect();
+                        if (handlesContainer.parentNode) {
+                            handlesContainer.parentNode.removeChild(handlesContainer);
+                        }
+                    };
+                };
+            ");
+
+
+            // Initialize image handling
+            await JS.InvokeVoidAsync("setupImageHandling", editorId, objRef);
+
+             // Add link detection to the JS functions
+            await JS.InvokeVoidAsync("eval", @"
+                // Your existing functions...
+
+                // Add this function to detect links
+                window.isWithinLink = function() {
+                    const selection = window.getSelection();
+                    if (selection.rangeCount > 0) {
+                        const range = selection.getRangeAt(0);
+                        const element = range.startContainer.parentNode;
+                        return element.closest('a') !== null;
+                    }
+                    return false;
+                };
+            ");
+
+            await CheckActiveFormats();
+
+
+        }
+    }
+
+    [JSInvokable]
+    public async Task UpdateEditorContent()
+    {
+        await UpdateValue();
+    }
+
+
+    private async Task CheckActiveFormats()
+    {
+        activeFormats.Clear();
+
+        foreach (var command in toggleCommands)
+        {
+            // For createLink we need special handling
+            if (command == "createLink")
+            {
+                bool isInLink = await JS.InvokeAsync<bool>("isWithinLink");
+                if (isInLink)
+                {
+                    activeFormats.Add(command);
+                }
+            }
+            else
+            {
+                bool isActive = await JS.InvokeAsync<bool>("isCommandActive", command);
+                if (isActive)
+                {
+                    activeFormats.Add(command);
+                }
+            }
+        }
+
+        // Update current colors
+        string fontColor = await JS.InvokeAsync<string>("getCurrentFontColor", Array.Empty<object>());
+        if (!string.IsNullOrEmpty(fontColor))
+        {
+            currentFontColor = fontColor;
+        }
+
+        string highlightColor = await JS.InvokeAsync<string>("getCurrentHighlightColor", Array.Empty<object>());
+        if (!string.IsNullOrEmpty(highlightColor) && highlightColor != "transparent")
+        {
+            currentHighlightColor = highlightColor;
+        }
+
+        StateHasChanged();
+    }
+
+    private void HandleContainerClick()
+    {
+        // Close color palettes when clicking outside them
+        showFontColorPalette = false;
+        showHighlightColorPalette = false;
+        StateHasChanged();
+    }
+
+    private async Task BrowseImage()
+    {
+        errorMessage = null;
+        await JS.InvokeVoidAsync("eval", $"document.getElementById('img-upload-{editorId}').click()");
+    }
+
+    private async Task UploadImage(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            errorMessage = null;
+            var file = e.File;
+            if (file != null)
+            {
+                // Validate file type
+                if (!file.ContentType.StartsWith("image/"))
+                {
+                    errorMessage = "Only image files are supported.";
+                    return;
+                }
+
+                // Validate file size
+                if (file.Size > MaxImageSize)
+                {
+                    errorMessage = $"Image size exceeds maximum allowed size of {MaxImageSize / (1024 * 1024)}MB";
+                    return;
+                }
+
+                // Read the file content properly with a memory stream
+                using var stream = file.OpenReadStream(MaxImageSize);
+                using var ms = new MemoryStream();
+                await stream.CopyToAsync(ms);
+                var buffer = ms.ToArray();
+
+                // Convert to data URL
+                var base64 = Convert.ToBase64String(buffer);
+                var imageType = file.ContentType;
+                var dataUrl = $"data:{imageType};base64,{base64}";
+
+                // Insert the image with a unique ID for easier selection
+                // string imageId = $"img-{Guid.NewGuid().ToString("N")}";
+                // await JS.InvokeVoidAsync("document.execCommand", "insertHTML", false,
+                //     $"<img id='{imageId}' src='{dataUrl}' class='editor-image' style='max-width: 300px; height: auto;' />");
+
+                // Insert the image with a unique ID for easier selection and a moderate default size
+                string imageId = $"img-{Guid.NewGuid().ToString("N")}";
+
+                // Get current editor width to set an appropriate image size
+                var editorWidth = await JS.InvokeAsync<int>("eval", $"document.getElementById('{editorId}').offsetWidth");
+                var defaultImageWidth = Math.Min(250, Math.Max(editorWidth * 0.4, 150)); // 40% of editor width, between 150-250px
+
+                await JS.InvokeVoidAsync("document.execCommand", "insertHTML", false,
+                    $@"<img id='{imageId}'
+                     src='{dataUrl}'
+                     class='editor-image'
+                     style='width: {defaultImageWidth}px; height: auto;'
+                     title='Click to select, then resize using the handles' />");
+
+                await UpdateValue();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error uploading image: {ex.Message}";
+            //Console.WriteLine(errorMessage);
+        }
+    }
+
+    private void ToggleFontColorPalette()
+    {
+        showFontColorPalette = !showFontColorPalette;
+        showHighlightColorPalette = false;
+        StateHasChanged();
+    }
+
+    private void ToggleHighlightColorPalette()
+    {
+        showHighlightColorPalette = !showHighlightColorPalette;
+        showFontColorPalette = false;
+        StateHasChanged();
+    }
+
+    private async Task ApplyFontColor(string color)
+    {
+        currentFontColor = color;
+        await FormatWithValue("foreColor", color);
+        showFontColorPalette = false;
+    }
+
+    private async Task ApplyHighlightColor(string color)
+    {
+        currentHighlightColor = color;
+        await FormatWithValue("hiliteColor", color);
+        showHighlightColorPalette = false;
+    }
+
+    private async Task Format(string command)
+    {
+        await JS.InvokeVoidAsync("document.execCommand", command, false, null);
+        await UpdateValue();
+        await CheckActiveFormats();
+    }
+
+    private async Task FormatWithValue(string command, string? value)
+    {
+        if (!string.IsNullOrEmpty(value))
+        {
+            await JS.InvokeVoidAsync("document.execCommand", command, false, value);
+            await UpdateValue();
+            await CheckActiveFormats();
+        }
+    }
+
+    private async Task UpdateValue()
+    {
+        var html = await JS.InvokeAsync<string>("getEditorContent", editorId);
+        Value = html;
+        await ValueChanged.InvokeAsync(html);
+        StateHasChanged();
+    }
+
+    // Add these methods for handling links
+    private async Task CreateLink()
+    {
+        try
+        {
+            errorMessage = null;
+            // First save the current selection
+            await JS.InvokeVoidAsync("eval", @"
+            window.savedSelection = null;
+            window.saveSelection = function() {
+                const sel = window.getSelection();
+                if (sel.rangeCount > 0) {
+                    window.savedSelection = sel.getRangeAt(0).cloneRange();
+                    return sel.toString();
+                }
+                return '';
+            };
+
+            window.restoreSelection = function() {
+                if (window.savedSelection) {
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(window.savedSelection);
+                }
+            };
+        ");
+
+            // Get the currently selected text and save selection
+            selectedText = await JS.InvokeAsync<string>("saveSelection");
+
+            // If text is selected, show the dialog
+            if (!string.IsNullOrWhiteSpace(selectedText))
+            {
+                linkText = selectedText;
+                linkUrl = "https://";
+                showLinkDialog = true;
+                StateHasChanged();
+            }
+            else
+            {
+                // No text selected, show a message
+                errorMessage = "Please select some text first to create a link.";
+                StateHasChanged();
+
+                // Clear the message after 3 seconds
+                _ = Task.Delay(3000).ContinueWith(_ =>
+                {
+                    errorMessage = null;
+                    StateHasChanged();
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error preparing link: {ex.Message}";
+            
+        }
+        StateHasChanged();
+    }
+
+    private async Task ApplyLink()
+    {
+        try
+        {
+            // Validate URL
+            if (string.IsNullOrWhiteSpace(linkUrl) || linkUrl == "https://")
+            {
+                errorMessage = "Please enter a valid URL.";
+                return;
+            }
+
+            // First restore the selection
+            await JS.InvokeVoidAsync("restoreSelection");
+
+            // Create link and process it
+            await JS.InvokeVoidAsync("eval", @"
+            (function() {
+                // Create the link
+                document.execCommand('createLink', false, '" + linkUrl.Replace("'", "\\'") + @"');
+
+                // Find and process all new links
+                const editor = document.getElementById('" + editorId + @"');
+                if (editor) {
+                    const links = editor.querySelectorAll('a:not([target])');
+                    links.forEach(function(link) {
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                    });
+                }
+            })();
+        ");
+
+            // Close the dialog and update content
+            errorMessage = null;
+            showLinkDialog = false;
+            linkUrl = "";
+            linkText = "";
+            await UpdateValue();
+            await CheckActiveFormats();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error creating link: {ex.Message}";
+           
+        }
+        StateHasChanged();
+    }
+
+    private void CancelLink()
+    {
+        errorMessage = null;
+        showLinkDialog = false;
+        linkUrl = "";
+        linkText = "";
+    }
+
+    private async Task RemoveLink()
+    {
+        await JS.InvokeVoidAsync("document.execCommand", "unlink", false, null);
+        await UpdateValue();
+        await CheckActiveFormats();
+    }
+
+    // Your other methods remain unchanged
+
+    public void Dispose()
+    {
+        objRef?.Dispose();
+    }
+}
+
+<style>
+    .word-editor-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        width: 100%;
+    }
+
+    .word-toolbar {
+        background-color: #f3f2f1;
+        border: 1px solid #e1dfdd;
+        border-bottom: none;
+        border-radius: 4px 4px 0 0;
+        padding: 4px 6px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-right: 15px;
+        position: relative;
+        padding-bottom: 20px;
+    }
+
+    .format-group {
+        display: flex;
+        border-right: 1px solid #e1dfdd;
+        padding: 0 4px;
+        margin: 0 4px;
+    }
+
+        .format-group:last-child {
+            border-right: none;
+        }
+
+    .word-btn {
+        background-color: transparent;
+        border: none;
+        border-radius: 3px;
+        padding: 4px 8px;
+        margin: 0 1px;
+        cursor: pointer;
+    }
+
+        .word-btn:hover {
+            background-color: #e1dfdd;
+        }
+
+        .word-btn.active {
+            background-color: #caced1;
+            color: #000;
+            font-weight: 500;
+        }
+
+    /* Button with indicator styling */
+    .btn-with-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .color-indicator-bottom {
+        width: 24px;
+        height: 6px;
+        margin-top: 0px;
+        border: 1px solid #d0d0d0;
+    }
+
+    .font-family-dropdown, .font-size-dropdown {
+        height: 28px;
+        padding: 0 8px;
+        border: 1px solid #e1dfdd;
+        border-radius: 3px;
+        background-color: white;
+        margin: 0 4px;
+    }
+
+    .font-family-dropdown {
+        width: 130px;
+    }
+
+    .font-size-dropdown {
+        width: 45px;
+    }
+
+    .font-size-group {
+        display: flex;
+        align-items: center;
+    }
+
+    .section-label {
+        position: absolute;
+        bottom: 2px;
+        font-size: 11px;
+        color: #606060;
+        width: 100%;
+        text-align: center;
+    }
+
+    .editor {
+        border: 1px solid #e1dfdd;
+        border-radius: 0 0 4px 4px;
+        padding: 10px;
+        min-height: 200px;
+        overflow-y: auto;
+        background-color: white;
+    }
+
+    /* Color picker styles */
+    .color-dropdown-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .color-palette {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 1000;
+        background-color: white;
+        border: 1px solid #c8c8c8;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        padding: 6px;
+        width: 210px;
+    }
+
+    .palette-section {
+        margin-bottom: 8px;
+    }
+
+    .palette-title {
+        font-size: 11px;
+        color: #666;
+        margin-bottom: 4px;
+    }
+
+    .color-grid {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 2px;
+    }
+
+    .color-item {
+        width: 18px;
+        height: 18px;
+        border: 1px solid #e1dfdd;
+        cursor: pointer;
+    }
+
+        .color-item:hover {
+            border: 1px solid #000;
+        }
+
+    @@media (max-width: 768px) {
+        .toolbar-group
+
+    {
+        flex-basis: 100%;
+        margin-bottom: 8px;
+    }
+
+    }
+</style>
+
+<style>
+    /* Keep existing styles */
+
+    /* Updated image handling styles */
+   
+    .selected-image {
+        border: 2px solid #0078d7 !important;
+        box-sizing: border-box;
+    }
+    
+    .resize-handle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #0078d7;
+        border: 1px solid #fff;
+        border-radius: 50%;
+        z-index: 10000;
+        pointer-events: auto;
+    }
+    
+    .editor {
+        border: 1px solid #e1dfdd;
+        border-radius: 0 0 4px 4px;
+        padding: 10px;
+        min-height: 200px;
+        overflow-y: auto;
+        background-color: white;
+        position: relative;
+    }
+
+
+        .editor img {
+            max-width: 100%;
+            height: auto;
+            user-select: none;
+        }
+    
+    .image-wrapper {
+        display: inline-block;
+        position: relative;
+        max-width: 100%;
+    }
+
+    .editor-wrapper {
+        position: relative;
+        width: 100%;
+    }
+    /* Cursor styles for resize handles */
+    .resize-nw { cursor: nw-resize; }
+    .resize-n { cursor: n-resize; }
+    .resize-ne { cursor: ne-resize; }
+    .resize-e { cursor: e-resize; }
+    .resize-se { cursor: se-resize; }
+    .resize-s { cursor: s-resize; }
+    .resize-sw { cursor: sw-resize; }
+    .resize-w { cursor: w-resize; }
+
+    .editor-image {
+        transition: box-shadow 0.2s ease;
+    }
+
+        .editor-image:hover {
+            box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.3);
+        }
+
+    .selected-image {
+        border: 2px solid #0078d7 !important;
+        box-shadow: 0 0 8px rgba(0, 120, 215, 0.5) !important;
+        box-sizing: border-box;
+    }
+
+    .image-resize-tooltip {
+        animation: fadeInOut 3s ease-in-out;
+    }
+
+    @@keyframes fadeInOut {
+        0%
+
+    {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+    }
+</style>
+
+<style>
+    /* Your existing styles remain unchanged */
+
+    /* Add these styles for the link dialog */
+    .link-dialog {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0s linear 0.25s, opacity 0.25s linear;
+    }
+
+        .link-dialog.show {
+            visibility: visible;
+            opacity: 1;
+            transition-delay: 0s;
+        }
+
+    .link-dialog-content {
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        width: 400px;
+        max-width: 90%;
+    }
+
+        .link-dialog-content h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+    .link-form-group {
+        margin-bottom: 15px;
+    }
+
+        .link-form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .link-form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+    .link-dialog-buttons {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+
+    .link-dialog-btn {
+        padding: 6px 12px;
+        margin-left: 10px;
+        border: 1px solid #ccc;
+        background-color: #f3f2f1;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .link-dialog-btn.primary {
+            background-color: #0078d4;
+            color: white;
+            border-color: #0078d4;
+        }
+
+        .link-dialog-btn:hover {
+            opacity: 0.9;
+        }
+</style>

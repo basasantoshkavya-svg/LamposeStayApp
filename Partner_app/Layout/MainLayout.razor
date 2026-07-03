@@ -1,0 +1,495 @@
+﻿@using Blazored.LocalStorage
+@using Partner_app.Services.Common
+@using Partner_app.Services.StayIn
+@using Partner_app.Utilities
+@using Partner_app.ViewModels.Common
+@using Partner_app.ViewModels.Stay
+@inherits LayoutComponentBase
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        </div>
+
+        <article class="content">
+            @Body
+
+            <div class="footer_nav">
+
+                <a class="footer_icon footer-home @(activeMenu == "home" ? "active" : "")"
+                   @onclick="GoToDashBoard">
+                    <i class="bi bi-house-door"></i>
+                    <p class="mb-0">Home</p>
+                </a>
+
+                <a class="footer_icon @(activeMenu == "booking" ? "active" : "")"
+                   @onclick="GoToManageBookings">
+                    <i class="bi bi-calendar-check"></i>
+                    <p class="mb-0">Bookings</p>
+                </a>
+
+                @* <a class="footer_icon @(activeMenu == "notification" ? "active" : "")"
+                   @onclick="GoToNotifications">
+                    <i class="bi bi-bell"></i>
+                    <p class="mb-0">Notification</p>
+                </a> *@
+
+                <a class="footer_icon @(activeMenu == "profile" ? "active" : "")"
+                   @onclick="GoToProfile">
+                    <i class="bi bi-person"></i>
+                    <p class="mb-0">Profile</p>
+                </a>
+
+            </div>
+
+            @*    <div class="footer_nav">
+                <a class="footer_icon footer-home" @onclick="GoToDashBoard">
+                    <i class="bi bi-house-door"></i>
+                    <p class="mb-0">Home</p>
+                </a>
+                <a class="footer_icon" @onclick="GoToManageBookings">
+                    <i class="fa fa-cutlery"></i>
+                    <p class="mb-0">Bookings</p>
+                </a>
+                <a class="footer_icon" href="/Notifications">
+                    <i class="bi bi-bell"></i>
+                    <p class="mb-0">Notification</p>
+                </a>
+
+
+                <a class="footer_icon" href="/Profile_Home">
+                    <i class="bi bi-person"></i>
+                    <p class="mb-0">Profile</p>
+                </a>
+
+            </div> *@
+
+
+            @*    <div class="text-center mt-5">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    Open Booking Popup
+                </button>
+            </div> *@
+
+        </article>
+    </main>
+</div>
+@if (IsPopupOpen == true)
+{
+    <div class="modal fade show alertmodal" style="display:block;">
+        @* id="bookingModal" *@
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+
+                <!-- Header -->
+                <div class="modal-header-custom">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="user-circle">RK</div>
+                        <div>
+                            <div class="fw-bold">New booking request</div>
+                            @* <small>2 mins ago</small> *@
+                        </div>
+                    </div>
+                    <span class="status-badge">⏱  @timerDisplay</span>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body">
+
+                    <!-- USER DETAILS -->
+                    <div class="mb-4">
+                        <div class="section-title">User Details</div>
+                        <div class="info-box">
+                            <div class="row mb-2">
+                                <div class="col-5 label">Full name</div>
+                                <div class="col-7 value">@BookingMasterVM.FULLNAME</div>
+                            </div>
+                            @*  <div class="row mb-2">
+                            <div class="col-5 label">Email</div>
+                            <div class="col-7 value text-success">@BookingMasterVM.ema</div>
+                        </div> *@
+                            <div class="row mb-2">
+                                <div class="col-5 label">Phone</div>
+                                <div class="col-7 value"> @("XXXXXX" + @BookingMasterVM.UserNumber?.Substring(@BookingMasterVM.UserNumber.Length - 4))</div>
+
+                            </div>
+
+
+                            @* <div class="row">
+                            <div class="col-5 label">Gender</div>
+                            <div class="col-7 value">Male</div>
+                        </div> *@
+                        </div>
+                    </div>
+
+                    <!-- BOOKING DETAILS -->
+                    <div>
+                        <div class="section-title">Booking Details</div>
+                        <div class="info-box">
+                            @*  <div class="row mb-2">
+                            <div class="col-5 label">Property</div>
+                            <div class="col-7 value">Test_Property_Hostal</div>
+                        </div> *@
+                            <div class="row mb-2">
+                                <div class="col-5 label">Share type</div>
+                                <div class="col-7 value">@BookingMasterVM.ROOM_TYPE_ID</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-5 label">Duration </div>
+                                @if (BookingMasterVM.DURATION_DAYS != 0)
+                                {
+                                    <div class="col-7 value">@BookingMasterVM.DURATION_DAYS Days</div>
+                                }
+                                else
+                                {
+                                    <div class="col-7 value">@BookingMasterVM.DURATION_MONTHS Months</div>
+                                }
+                            </div>
+                            @* <div class="row mb-2">
+                            <div class="col-5 label">Check-out</div>
+                            <div class="col-7 value">30 Apr 2026</div>
+                        </div> *@
+                            <div class="row">
+                                <div class="col-5 label">Amount</div>
+                                <div class="col-7 value highlight">₹ @BookingMasterVM.PRICE_CONFIRMATION</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-3 mt-4">
+                        <button class="btn btn-approve w-50" @onclick="@(() => HandleSumbit(19, BookingMasterVM.BOOKING_ID))">Approve</button>
+                        <button class="btn btn-reject w-50" @onclick="@(() => HandleSumbit(23, BookingMasterVM.BOOKING_ID))">Reject</button>
+                    </div>
+
+                    @* <button class="btn btn-close-custom w-100 mt-3" data-bs-dismiss="modal">
+                    Close
+                </button> *@
+                    @*  <a>View All</a> *@
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+
+@code {
+    [Inject] IJSRuntime JS { get; set; }
+    [Inject] public NavigationManager NavigationManager { get; set; }
+    [Inject] IBookingMasterServices BookingMasterServices { get; set; }
+    [Inject] ILocalStorageService localStorage { get; set; }
+    BookingMasterViewModels BookingMasterVM = new BookingMasterViewModels();
+    int USER_ID;
+    int Property_Id;
+    private System.Threading.Timer? apiTimer;
+    public bool IsPopupOpen { get; set; } = false;
+    private int remainingSeconds = 120; // 3minutes
+    private string timerDisplay = "05:00";
+
+    private System.Threading.Timer? countdownTimer;
+    string activeMenu = "home";
+    protected override async Task OnInitializedAsync()
+    {
+
+        var token = await localStorage.GetItemAsync<string>("Lampose.Stay.partner_token");
+        if (string.IsNullOrEmpty(token))
+        {
+            NavigationManager.NavigateTo("/");
+            return;
+        }
+        USER_ID = JwtHelper.GetUserId(token);
+        Property_Id = JwtHelper.GetPropertyId(token);
+        if (Property_Id > 0)
+        {
+            StartCountdown();
+            StartApiPolling();
+        }
+
+    }
+
+
+
+    public async Task GoToDashBoard()
+    {
+        activeMenu = "home";
+        var PropertyId = EncodeAndDecode.EncodeTo64(Convert.ToString(Property_Id));
+        NavigationManager.NavigateTo($"/Dashboard/{PropertyId}");
+    }
+    public async Task GoToManageBookings()
+    {
+        activeMenu = "booking";
+        var PropertyId = EncodeAndDecode.EncodeTo64(Convert.ToString(Property_Id));
+        NavigationManager.NavigateTo($"/ManageBooking/{PropertyId}");
+    }
+    public async Task GoToNotifications()
+    {
+        activeMenu = "notification";
+        NavigationManager.NavigateTo("/Notifications");
+    }
+
+    public async Task GoToProfile()
+    {
+        activeMenu = "profile";
+        NavigationManager.NavigateTo("/Profile_Home");
+    }
+    public async Task GoToMyComplaints()
+    {
+        var PropertyId = EncodeAndDecode.EncodeTo64(Convert.ToString(Property_Id));
+        NavigationManager.NavigateTo($"/MyComplaints/{PropertyId}");
+    }
+
+    private void StartApiPolling()
+    {
+        apiTimer = new System.Threading.Timer(async _ =>
+        {
+            await PoP_BOOKING_MASTER_BYID(Property_Id, 18);
+
+            await InvokeAsync(StateHasChanged);
+
+        }, null, 0, 10000);
+    }
+
+    public async Task PoP_BOOKING_MASTER_BYID(int PROPERTY_ID, int BOOKING_STATUS)
+    {
+        var result = await BookingMasterServices.GET_PoP_BOOKING_MASTER_BYID(PROPERTY_ID, BOOKING_STATUS);
+        if (result != null)
+        {
+            BookingMasterVM = result;
+            await JS.InvokeVoidAsync("playNotificationSound");
+            IsPopupOpen = true;
+
+        }
+    }
+
+    public async Task HandleSumbit(int bookingstatusid, int bookingid)
+    {
+
+        BookingMasterVM.BOOKING_STATUS = bookingstatusid;
+        BookingMasterVM.aadhar_image = "";
+        // BookingMasterVM.FULLNAME = "";
+        BookingMasterVM.UserName = "";
+        BookingMasterVM.PROPERTYNAME = "";
+        BookingMasterVM.BookingStatusName = "";
+        BookingMasterVM.PropertyAddress = "";
+        var result = await BookingMasterServices.AddUpdate_Booking(BookingMasterVM);
+
+        IsPopupOpen = false;
+        await JS.InvokeVoidAsync("stopNotificationSound");
+        // var PropertyId = EncodeAndDecode.EncodeTo64(Convert.ToString(Property_Id));
+        // NavigationManager.NavigateTo($"/ManageBooking/{PropertyId}", true);
+        StateHasChanged();
+    }
+    private void StartCountdown()
+    {
+        countdownTimer = new System.Threading.Timer(async _ =>
+        {
+            if (remainingSeconds <= 0)
+            {
+                countdownTimer?.Dispose();
+                return;
+            }
+
+            remainingSeconds--;
+
+            var minutes = remainingSeconds / 60;
+            var seconds = remainingSeconds % 60;
+
+            timerDisplay = $"{minutes:D2}:{seconds:D2}";
+
+            await InvokeAsync(StateHasChanged);
+
+        }, null, 0, 1000);
+    }
+}
+<style>
+    .alertmodal {
+        display: block !important; /* Hidden by default */
+        background-color: rgba(0,0,0,0.4);
+    }
+</style>
+
+<style>
+    .content {
+        padding: 0px;
+    }
+
+    .footer_nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: #ffffff;
+        padding: 7px 7PX 10px 7px;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        height: 51px;
+        z-index: 1000;
+    }
+
+    .footer_icon {
+        padding: 4px 4px;
+        font-size: 22px;
+        color: #71665f;
+        text-align: center;
+        line-height: normal;
+        text-decoration: none;
+        width: 75px;
+    }
+
+    .footer_food_btn img {
+        width: 55px;
+    }
+
+    .footer_icon img {
+        width: 28px;
+    }
+
+    .footer_icon.active {
+        border-radius: 7px;
+        background: #cbf98e3b;
+        padding: 4px 3px;
+        color: #27500a;
+    }
+
+    .footer_icon:hover {
+        border-radius: 7px;
+        background: #cbf98e3b;
+        padding: 4px 3px;
+        color: #27500a;
+    }
+
+        .footer_icon:hover > img {
+            filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(1%) hue-rotate(293deg) brightness(106%) contrast(101%);
+        }
+
+    .menu-icon {
+        width: 55px;
+        height: 55px;
+        background: #ff7a18;
+        /* align-content: center; */
+        border-radius: 50px 50px 20px 20px;
+        border-inline: 4px solid #ffcd99;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        top: -7px;
+        font-size: 26px;
+    }
+
+
+
+
+        .menu-icon i {
+            color: #fff;
+        }
+
+    .footer_icon p {
+        font-size: 11px;
+    }
+
+    /* Modal Styling */
+    .custom-modal {
+        background: #fff border-radius: 12px;
+        color: black;
+        overflow: hidden;
+    }
+
+    /* Header */
+    .modal-header-custom {
+        background: #fff;
+        padding: 10px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .user-circle {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #4e8c6b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .status-badge {
+        background: #cde8d7;
+        color: #2f6f4f;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    /* Sections */
+    .section-title {
+        font-size: 12px;
+        color: black;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .info-box {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+    }
+
+    /* Labels */
+    .label {
+        color: black;
+        font-size: 14px;
+    }
+
+    .value {
+        font-weight: 500;
+    }
+
+    .highlight {
+        @*   color: #00c853; *@
+    }
+
+    /* Buttons */
+    .btn-approve {
+        border: 1px solid #00c853;
+        color: #00c853;
+    }
+
+        .btn-approve:hover {
+            background: #00c853;
+            color: #fff;
+        }
+
+    .btn-reject {
+        border: 1px solid #ff3d00;
+        color: #ff3d00;
+    }
+
+        .btn-reject:hover {
+            background: #ff3d00;
+            color: #fff;
+        }
+
+    .btn-close-custom {
+        border: 1px solid #555;
+        color: #aaa;
+    }
+
+    .footer-home {
+        border-radius: 7px;
+        @* background: #cbf98e3b; *@
+        padding: 4px 3px;
+        color: #27500a;
+    }
+
+</style>

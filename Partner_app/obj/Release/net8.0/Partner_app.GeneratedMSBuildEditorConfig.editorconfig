@@ -1,0 +1,153 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = Partner_app
+build_property.RootNamespace = Partner_app
+build_property.ProjectDir = C:\Lampose\NEW LAMPOSE FINAL\LAMPOSE STAY\Partner_app\Partner_app\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Lampose\NEW LAMPOSE FINAL\LAMPOSE STAY\Partner_app\Partner_app
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/CustomComponents/SsComboBox.razor]
+build_metadata.AdditionalFiles.TargetPath = Q3VzdG9tQ29tcG9uZW50c1xTc0NvbWJvQm94LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/CustomComponents/SsListSearch.razor]
+build_metadata.AdditionalFiles.TargetPath = Q3VzdG9tQ29tcG9uZW50c1xTc0xpc3RTZWFyY2gucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/CustomComponents/SsMultiSelect.razor]
+build_metadata.AdditionalFiles.TargetPath = Q3VzdG9tQ29tcG9uZW50c1xTc011bHRpU2VsZWN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/CustomComponents/SsPagination.razor]
+build_metadata.AdditionalFiles.TargetPath = Q3VzdG9tQ29tcG9uZW50c1xTc1BhZ2luYXRpb24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/CustomComponents/SsRichTextEditor.razor]
+build_metadata.AdditionalFiles.TargetPath = Q3VzdG9tQ29tcG9uZW50c1xTc1JpY2hUZXh0RWRpdG9yLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/CustomComponents/SsSpinner.razor]
+build_metadata.AdditionalFiles.TargetPath = Q3VzdG9tQ29tcG9uZW50c1xTc1NwaW5uZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Counter.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/LoginForms/GetStarted.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW5Gb3Jtc1xHZXRTdGFydGVkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/OnBoard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT25Cb2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Basic_Information.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxCYXNpY19JbmZvcm1hdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Business_Type_Selector.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxCdXNpbmVzc19UeXBlX1NlbGVjdG9yLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxEYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/DocumentTracking.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxEb2N1bWVudFRyYWNraW5nLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/LocationDetector.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxMb2NhdGlvbkRldGVjdG9yLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Notifications.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxOb3RpZmljYXRpb25zLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Partner_Documents.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQYXJ0bmVyX0RvY3VtZW50cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Profile/AccountSettings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQcm9maWxlXEFjY291bnRTZXR0aW5ncy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Profile/BusinessDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQcm9maWxlXEJ1c2luZXNzRGV0YWlscy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Profile/Locations.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQcm9maWxlXExvY2F0aW9ucy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Profile/Manage_ShareTypes.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQcm9maWxlXE1hbmFnZV9TaGFyZVR5cGVzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Profile/Notifications_Settings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQcm9maWxlXE5vdGlmaWNhdGlvbnNfU2V0dGluZ3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Profile/PaymentSettings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQcm9maWxlXFBheW1lbnRTZXR0aW5ncy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Partner/Profile/Profile_Home.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFydG5lclxQcm9maWxlXFByb2ZpbGVfSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/StayDashBoard/ManageBooking.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheURhc2hCb2FyZFxNYW5hZ2VCb29raW5nLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/StayDashBoard/MyComplaints.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheURhc2hCb2FyZFxNeUNvbXBsYWludHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/StayDashBoard/RaiseComplaints.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheURhc2hCb2FyZFxSYWlzZUNvbXBsYWludHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Pages/Weather.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2VhdGhlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-xfljxsqz2y
+
+[C:/Lampose/NEW LAMPOSE FINAL/LAMPOSE STAY/Partner_app/Partner_app/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-z9zj4r3ens

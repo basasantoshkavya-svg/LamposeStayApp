@@ -1,0 +1,278 @@
+﻿@page "/RaiseComplaints/{PropertyId}"
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" onclick="@back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Raise complient</h5>
+</div>
+
+
+<div class="page_content">
+    @* <div class="d-flex gap-3 my-3">
+        <div class="progress-line @(currentStep >= 1 ? "progress-line-success" : "")"></div>
+        <div class="progress-line @(currentStep >= 2 ? "progress-line-success" : "")"></div>
+        <div class="progress-line @(currentStep >= 3 ? "progress-line-success" : "")"></div>
+    </div> *@
+
+
+        <div class="complaints">
+            @foreach (var item in ComplainLst)
+            {
+
+            <div class="complaint-card room-complaint position-relative" @onclick="(() => SelectedCategoryId = item.CATEGORY_ID)">
+                    <div class="com-card-icon room-com-icon"><i class="bi bi-question-circle"></i></div>
+                    <div class="flex-grow-1">
+                    <input type="radio" name="complaintCategory"  class="form-check complaint-radio" checked="@(SelectedCategoryId == item.CATEGORY_ID)" @onchange="(() => SelectedCategoryId = item.CATEGORY_ID)" />
+                        <div class="fw-semibold">@item.CATEGORY_NAME</div>
+                        <span class="fs-7 text-muted">@item.DESCRIPTION</span>
+                    </div>
+
+                </div>
+                }
+            </div>
+   
+
+    
+
+    <!-- Form -->
+
+        @* <div class="mb-3">
+            <label class="form-label">Hostel Name *</label>
+            <input type="text" class="form-control" placeholder="Enter hostel name" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contact Number *</label>
+            <input type="tel" class="form-control" placeholder="Your phone number" />
+        </div> *@
+   
+       @*  <h5 class="fs-6">Add Description</h5> *@
+
+        <div class="issue-description mb-3">
+            <label class="form-label">Enter Issue</label>
+        <textarea class="form-control" rows="5" @bind="raisecomplain.ISSUE_DESCRIPTION"></textarea>
+        </div>
+
+
+
+        <!-- Upload Photos -->
+        <label class="form-label">Upload Photos (Optional)</label>
+ @*        <div class="row g-3 mb-4">
+            <div class="col-6">
+                <div class="complaint-upload-box">
+                    <i class="bi bi-camera fs-3 text-primary"></i>
+                    <p class="mb-0 fw-semibold">Take Photo</p>
+                    <small class="text-muted">Use Camera</small>
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="complaint-upload-box">
+                    <input class="ComplaintImg-input" id="ComplaintImg" type="file" accept="image/*" multiple />
+                    <label for ="ComplaintImg"><i class="bi bi-cloud-arrow-up fs-3 text-primary"></i></label><br />
+                    <label for="ComplaintImg" class="mb-0 fw-semibold">Upload</label><br />
+                    <small class="text-muted">From Gallery</small>
+                </div>
+            </div>
+        </div> *@
+
+    <div class="row g-3 mb-4">
+
+        <!-- Upload Box -->
+        <div class="col-6">
+            <div class="complaint-upload-box text-center">
+
+                <InputFile OnChange="OnImageSelected"
+                           accept="image/*"
+                           hidden
+                           id="uploadImg" />
+
+                <label for="uploadImg" style="cursor:pointer; width:100%">
+                    <i class="bi bi-cloud-arrow-up fs-3 text-primary"></i>
+                    <p class="mb-0 fw-semibold">Upload</p>
+                    <small class="text-muted">Select Image</small>
+                </label>
+
+            </div>
+        </div>
+
+        <!-- Preview Box -->
+        <div class="col-6">
+            <div class="complaint-upload-box text-center d-flex align-items-center justify-content-center">
+
+                @if (!string.IsNullOrEmpty(PreviewImage))
+                {
+                    <img src="@PreviewImage"
+                         style="width:100%; height:100%; object-fit:cover; border-radius:10px;" />
+                }
+                else
+                {
+                    <div>
+                        <i class="bi bi-image fs-3 text-muted"></i>
+                        <p class="mb-0 fw-semibold">Preview</p>
+                        <small class="text-muted">No Image</small>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+    @* <div class="card soft-card">
+        <button class="location-btn mt-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#profile">
+            Add Images &nbsp; <i class="bi bi-arrow-right"></i>
+        </button>
+    </div> *@
+
+    <button class="btn btn-secondary w-100 py-2 mb-3" @onclick="HandleSumbit">
+           Submit
+    </button>
+    
+    <!--review issue & confirm-->
+
+      @*   <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-arrow-left fs-5 me-2"></i>
+            <h6 class="mb-0 fw-semibold">Confirm & Submit</h6>
+        </div> *@
+
+
+        <!-- Review Card -->
+        @* <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body">
+                <h6 class="fw-semibold mb-3">Review Your Complaint</h6>
+
+                <div class="mb-3">
+                    <small class="text-muted">Issue Category</small>
+                    <div class="fw-medium">Room Maintenance Issue</div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted">Specific Issue</small>
+                    <div class="fw-medium">Wall leakage</div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted">Action Type</small><br />
+                    <span class="badge action-badge px-3 py-2 mt-1">
+                        Request Immediate Assistance
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted">Location Details</small>
+                    <div class="fw-medium">Hostel: Uruf</div>
+                    <div class="fw-medium">Contact: 6556</div>
+                </div>
+
+                <div>
+                    <small class="text-muted">Additional Details</small>
+                    <div class="fw-medium">Cjcj</div>
+                </div>
+            </div>
+        </div> *@
+
+        <!-- Info Box -->
+    @*     <div class="info-box rounded-4 p-3 mb-4">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                <strong>What happens next?</strong>
+            </div>
+            <ul class="mb-0 ps-3 small">
+                <li>Admin will be notified immediately</li>
+                <li>You’ll receive a confirmation message</li>
+                <li>Issue will be assigned to maintenance team</li>
+                <li>You can track the status in “My Complaints”</li>
+            </ul>
+        </div>
+
+
+        <div class="d-flex gap-3">
+            <button class="btn btn-outline-primary w-50 rounded-pill py-2">
+            Edit Details
+        </button>
+        <button class="btn btn-primary w-50 rounded-pill py-2">
+            Submit Complaint
+        </button>
+    </div>
+     *@
+</div>
+
+@* <div class="offcanvas offcanvas-bottom location-bottom-canvas" id="profile">
+    <div class="offcanvas-header">
+        <h1 class="offcanvas-title">Add Photos</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <section class="upload-section">
+            <div class="upload-card">
+                <h2>Upload Your Photos</h2>
+                <p class="text-muted">Click the button below to select files</p>
+
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">
+                        <i class="bi bi-upload"></i>
+                        Select Photos
+                    </button>
+                    <InputFile OnChange="OnMultipleImagesSelected" multiple accept="image/*" />
+                </div>
+
+                <p class="upload-meta">
+                    Supports JPG, PNG,
+                    &nbsp;·&nbsp; Max 10 MB each
+                </p>
+            </div>
+        </section>
+
+        <div class="section-label my-3">
+            <span>Uploaded Photos</span>
+        </div>
+        <section class="gallery-section">
+
+
+            <div class="gallery-grid">
+
+                @for (int i = 0; i < ImageList.Count; i++)
+                {
+                    var img = ImageList[i];
+
+                    <div class="img-card position-relative">
+
+                        <img src="@img.IMAGE_URL" />
+
+                        <div class="overlay">
+                            <span class="overlay-label">Image @(i + 1)</span>
+                        </div>
+
+                        <i class="bi bi-trash remove-img-btn"
+                           @onclick="() => RemoveImage(img)">
+                        </i>
+
+                    </div>
+                }
+
+                @for (int i = ImageList.Count; i < MaxImages; i++)
+                {
+                    <div class="img-placeholder">
+                        <i class="bi bi-upload"></i>
+                        <span>Empty slot</span>
+                    </div>
+                }
+
+            </div>
+
+        </section>
+
+    </div>
+</div> *@
+
+<style>
+
+    .footer_nav {
+        display: none !important;
+    }
+</style>
+

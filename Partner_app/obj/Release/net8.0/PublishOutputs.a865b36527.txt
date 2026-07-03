@@ -1,0 +1,2 @@
+C:\Lampose\NEW LAMPOSE FINAL\LAMPOSE STAY\Partner_app\Partner_app\obj\Release\net8.0\browser-wasm\PubTmp\Out\emcc-props.json
+C:\Lampose\NEW LAMPOSE FINAL\LAMPOSE STAY\Partner_app\Partner_app\obj\Release\net8.0\browser-wasm\PubTmp\Out\web.config

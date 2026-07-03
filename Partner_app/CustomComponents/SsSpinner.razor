@@ -1,0 +1,394 @@
+﻿@namespace Inventory_App.CustomComponents
+
+@* 
+<SsSpinner IsVisible="@isLoading"
+           Message="Processing your request..."
+           SpinnerType="SpinnerTypes.CircleFill"
+           SpinnerSize="SpinnerSizes.Medium" /> *@
+
+
+<div class="@GetContainerClasses()" aria-hidden="@(!IsVisible)">
+    @if (ShowOverlay)
+    {
+        <div class="ss-spinner-overlay" style="background-color: rgba(255, 255, 255, @OverlayOpacity);"></div>
+    }
+
+    <div class="ss-spinner-wrapper">
+        @switch (SpinnerType)
+        {
+            case SpinnerTypes.CircleFill:
+                <div class="ss-spinner-circle-fill">
+                    @for (int i = 0; i < 12; i++)
+                    {
+                        <div></div>
+                    }
+                </div>
+                break;
+
+            case SpinnerTypes.Dots:
+                <div class="ss-spinner-dots">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                break;
+
+            case SpinnerTypes.Simple:
+            default:
+                <div class="ss-spinner-simple">
+                    <div class="ss-spinner-circle"></div>
+                </div>
+                break;
+        }
+
+        @if (!string.IsNullOrEmpty(Message))
+        {
+            <div class="ss-spinner-message">@Message</div>
+        }
+    </div>
+</div>
+
+@code {
+    /// <summary>
+    /// Spinner type options
+    /// </summary>
+    public enum SpinnerTypes
+    {
+        Simple,      // Original simple spinner from SsSpinner
+        CircleFill,
+        Dots
+    }
+
+    /// <summary>
+    /// Spinner size options
+    /// </summary>
+    public enum SpinnerSizes
+    {
+        Small,
+        Medium,
+        Large
+    }
+
+    /// <summary>
+    /// Controls the visibility of the spinner
+    /// </summary>
+    [Parameter]
+    public bool IsVisible { get; set; }
+
+    /// <summary>
+    /// Optional message to display with the spinner
+    /// </summary>
+    [Parameter]
+    public string? Message { get; set; } = "Loading data...";
+
+    /// <summary>
+    /// Type of spinner animation
+    /// </summary>
+    [Parameter]
+    public SpinnerTypes SpinnerType { get; set; } = SpinnerTypes.CircleFill;
+
+    /// <summary>
+    /// Size of the spinner (Small, Medium, Large)
+    /// </summary>
+    [Parameter]
+    public SpinnerSizes SpinnerSize { get; set; } = SpinnerSizes.Small;
+
+    /// <summary>
+    /// Whether to display as inline spinner (relative position) instead of full-screen overlay
+    /// </summary>
+    [Parameter]
+    public bool IsInline { get; set; } = false;
+
+    /// <summary>
+    /// Whether to show an overlay behind the spinner
+    /// </summary>
+    [Parameter]
+    public bool ShowOverlay { get; set; } = true;
+
+    /// <summary>
+    /// Opacity of the overlay (0.0 to 1.0)
+    /// </summary>
+    [Parameter]
+    public double OverlayOpacity { get; set; } = 0.7;
+
+    /// <summary>
+    /// Gets CSS classes for the container element
+    /// </summary>
+    private string GetContainerClasses()
+    {
+        var classes = "ss-spinner-container";
+
+        if (IsVisible)
+        {
+            classes += " visible";
+        }
+
+        if (IsInline)
+        {
+            classes += " inline";
+        }
+
+        classes += $" {SpinnerSize.ToString().ToLower()}";
+
+        return classes;
+    }
+}
+
+<style>
+    /* Container */
+    .ss-spinner-container {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+    }
+
+        .ss-spinner-container.visible {
+            display: block;
+        }
+
+        /* Inline mode */
+        .ss-spinner-container.inline {
+            position: relative;
+            height: 100px;
+            min-height: 100px;
+        }
+
+    /* Overlay */
+    .ss-spinner-overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Wrapper */
+    .ss-spinner-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    /* Message */
+    .ss-spinner-message {
+        margin-top: 16px;
+        font-size: 1rem;
+        color: #333;
+    }
+
+    /* Size variations */
+    .ss-spinner-container.small .ss-spinner-circle-fill,
+    .ss-spinner-container.small .ss-spinner-dots,
+    .ss-spinner-container.small .ss-spinner-simple {
+        transform: scale(0.6);
+    }
+
+    .ss-spinner-container.large .ss-spinner-circle-fill,
+    .ss-spinner-container.large .ss-spinner-dots,
+    .ss-spinner-container.large .ss-spinner-simple {
+        transform: scale(1.4);
+    }
+
+    /* Simple spinner (from original SsSpinner) */
+    .ss-spinner-simple {
+        display: inline-block;
+        position: relative;
+        width: 80px;
+        height: 80px;
+    }
+
+    .ss-spinner-circle {
+        box-sizing: border-box;
+        display: block;
+        position: absolute;
+        width: 64px;
+        height: 64px;
+        margin: 8px;
+        border: 6px solid #007bff;
+        border-radius: 50%;
+        animation: spinner-animation 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        border-color: #007bff transparent transparent transparent;
+    }
+
+    /* Circle Fill spinner */
+    .ss-spinner-circle-fill {
+        display: inline-block;
+        position: relative;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto;
+    }
+
+        .ss-spinner-circle-fill div {
+            transform-origin: 32px 32px;
+            animation: ss-circle-fill 1.2s linear infinite;
+        }
+
+            .ss-spinner-circle-fill div:after {
+                content: " ";
+                display: block;
+                position: absolute;
+                top: 3px;
+                left: 29px;
+                width: 6px;
+                height: 14px;
+                border-radius: 20%;
+                background: #007bff;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(1) {
+                transform: rotate(0deg);
+                animation-delay: -1.1s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(2) {
+                transform: rotate(30deg);
+                animation-delay: -1.0s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(3) {
+                transform: rotate(60deg);
+                animation-delay: -0.9s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(4) {
+                transform: rotate(90deg);
+                animation-delay: -0.8s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(5) {
+                transform: rotate(120deg);
+                animation-delay: -0.7s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(6) {
+                transform: rotate(150deg);
+                animation-delay: -0.6s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(7) {
+                transform: rotate(180deg);
+                animation-delay: -0.5s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(8) {
+                transform: rotate(210deg);
+                animation-delay: -0.4s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(9) {
+                transform: rotate(240deg);
+                animation-delay: -0.3s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(10) {
+                transform: rotate(270deg);
+                animation-delay: -0.2s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(11) {
+                transform: rotate(300deg);
+                animation-delay: -0.1s;
+            }
+
+            .ss-spinner-circle-fill div:nth-child(12) {
+                transform: rotate(330deg);
+                animation-delay: 0s;
+            }
+
+    /* Dots spinner */
+    .ss-spinner-dots {
+        display: inline-block;
+        position: relative;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto;
+    }
+
+        .ss-spinner-dots div {
+            position: absolute;
+            top: 27px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #007bff;
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+
+            .ss-spinner-dots div:nth-child(1) {
+                left: 6px;
+                animation: ss-dots1 0.6s infinite;
+            }
+
+            .ss-spinner-dots div:nth-child(2) {
+                left: 6px;
+                animation: ss-dots2 0.6s infinite;
+            }
+
+            .ss-spinner-dots div:nth-child(3) {
+                left: 26px;
+                animation: ss-dots2 0.6s infinite;
+            }
+
+            .ss-spinner-dots div:nth-child(4) {
+                left: 45px;
+                animation: ss-dots3 0.6s infinite;
+            }
+
+    /* Animations */
+    @@keyframes spinner-animation {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes ss-circle-fill {
+        0% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @@keyframes ss-dots1 {
+        0% {
+            transform: scale(0);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    @@keyframes ss-dots2 {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(19px, 0);
+        }
+    }
+
+    @@keyframes ss-dots3 {
+        0% {
+            transform: scale(1);
+        }
+
+        100% {
+            transform: scale(0);
+        }
+    }
+</style>

@@ -1,0 +1,123 @@
+﻿@page "/MyComplaints/{PropertyId}"
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom head page_header">
+    <button class="btn btn-link p-0 text-white" aria-label="Back" onclick="@back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">My Complaints</h5>
+    
+    <i class="bi bi-plus add-plus-btn" onclick="@GoToRaiseComplaints"></i>
+  
+</div>
+
+
+
+<div class="page_content">
+    <label class="fw-bold my-3">Complaints : &nbsp; <span class="small text-muted fw-normal">  @RaiseComp?.Count() Total Complaints </span></label>
+    @foreach (var item in RaiseComp)
+    {
+        <div class="card my-complains-card">
+            <div class="card-body">
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="flex-column align-items-center gap-2 com-des " >
+                        <h5 class="mb-0 fw-semibold" style="font-size:15px;">@item.CATEGORY_NAME</h5>
+                        <span class="fs-8 text-muted">@item.ISSUE_DESCRIPTION</span>
+                        </div>
+                        <div class="text-center">
+                            <!--!--><img class="food_badge" src="@item.IMAGE_URL">
+                        </div>
+                    </div>
+
+                    <div class="hostal-details">
+                        @* <label class="text-muted small w-100">Room Not Cleaned</label>
+                        <label class="text-muted small w-100">Room No : 21</label><br />
+                        <label class="text-muted small w-100">Block : Bock-B, 2nd Floor</label> *@
+                        @* <span class="fs-7 text-muted">@item.ISSUE_DESCRIPTION</span> *@
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-2 pt-2 border-top">
+                    <div class="badge @(item.complaint_status == 1 ? "bg-success" : "bg-warning") rounded-2">
+                        @(item.complaint_status == 1 ? "Completed" : "Pending")
+                    </div>
+                    <label class="text-muted " style="font-size:12px;">Date : @item.CREATED_DATE</label>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* <div class="card my-complains-card">
+        <div class="card-body">
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h5 class="mb-1 fw-semibold">Water Issue</h5>
+                    <span class="badge bg-info-light rounded-2">in Progress</span>
+                </div>
+
+                <div class="hostal-details">
+                    <label class="text-muted small w-100">Room Not Cleaned</label>
+                    <label class="text-muted small w-100">Room No : 12</label><br />
+                    <label class="text-muted small w-100">Block : Bock-A, 1st Floor</label>
+                </div>
+            </div>
+
+            <div class="text-end mt-2 border-top">
+                <label class="text-muted small w-100">Date : 00-00-0000</label>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card my-complains-card">
+        <div class="card-body">
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h5 class="mb-1 fw-semibold">Electric Issue</h5>
+                    <span class="badge bg-success-light rounded-2">Completed</span>
+                </div>
+
+                <div class="hostal-details">
+                    <label class="text-muted small w-100">Fan Not Working</label>
+                    <label class="text-muted small w-100">Room No : 2</label><br />
+                    <label class="text-muted small w-100">Block : Bock-A, 1st Floor</label>
+                </div>
+            </div>
+
+            <div class="text-end mt-2 border-top">
+                <label class="text-muted small w-100">Date : 00-00-0000</label>
+            </div>
+        </div>
+    </div> *@
+
+
+
+</div>
+<style>
+    .add-plus-btn {
+        font-size: 23px;
+        background: #fff;
+        color: #065530d6;
+        border-radius: 50px;
+        padding: 0px 6px;
+    }
+
+    .food_badge {
+        width: 54px;
+        height: 54px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        /* padding: 12px 4px; */
+        object-fit: fill;
+    }
+
+    .card-body {
+        padding: 10px 15px;
+    }
+    .com-des{
+        width: 75%;
+        word-break: break-word;
+    }
+</style>

@@ -1,0 +1,153 @@
+﻿@page "/DocumentTracking/{ParaGrpId?}/{PartnerTypeId?}"
+
+@if (IsLoading == false)
+{
+    <!-- image Section -->
+    <div class="onboard-section">
+        <div class="image-overlay">
+            <div class="text-white fs-1">
+                <i class="bi bi-arrow-left" onclick="@Back"></i>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Let's finish<br />onboarding you!</h1>
+                <p class="hero-subtitle text-muted small">In less than 10 minutes</p>
+            </div>
+        </div>
+    </div>
+
+
+
+     <!-- Tracking Steps Section -->
+        <div class="tracking-container">
+            <div class="p-4">
+                <div class="tracking-step">
+                    <div class="step-indicator-wrapper">
+                        <div class="step-line @(propertyMasterView.PROPERTY_ID > 0 ? "step-line-sucess" : "step-line-top")"></div>
+                        <div class="step-indicator">
+
+
+                            <div class="@(propertyMasterView.PROPERTY_ID > 0 ? "step-circle-sucess" : "step-circle")">
+                                <i class="bi bi-check2"></i>
+                            </div>
+                        </div>
+                        <div class="step-line @(propertyMasterView.PROPERTY_ID > 0 ? "step-line-sucess" : "step-line-bottom")"></div>
+                    </div>
+
+                    <div class="step-content">
+                        <div class="step-header">STEP 1</div>
+                        <h3 class="step-title">Property Information</h3>
+                        @if (propertyMasterView.PROPERTY_ID > 0)
+                        {
+                            <p class="color edit-tag" onclick="@GoToRestorant">Edit Information</p>
+                        }
+                        @if (propertyMasterView.PROPERTY_ID == 0)
+                        {
+                            <button class="btn-proceed" onclick="@GoToRestorant">
+                                Proceed
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="tracking-step">
+                    <div class="step-indicator-wrapper">
+                        <div class="step-line @(bankdetailvm.BANK_ID > 0 ? "step-line-sucess" : "step-line-top")"></div>
+                        <div class="step-indicator">
+                            <div class="@(bankdetailvm.BANK_ID > 0 ? "step-circle-sucess" : "step-circle")">
+                                <i class="bi bi-check2"></i>
+                            </div>
+                        </div>
+                        <div class="step-line @(bankdetailvm.BANK_ID > 0 ? "step-line-sucess" : "step-line-top")"></div>
+                    </div>
+
+                    <div class="step-content">
+                        <div class="step-header">STEP 2</div>
+                        <h3 class="step-title">Property Documents</h3>
+                        <h6> Pan,GstIn,Bank Account Number,IFSC Code</h6>
+
+                        @if (bankdetailvm.BANK_ID > 0)
+                        {
+                            <p class="color edit-tag" onclick="@GoToPrtnerDoc">Edit Information</p>
+                        }
+                        @if (propertyMasterView.PROPERTY_ID > 0 && bankdetailvm.BANK_ID == 0)
+                        {
+                            <button class="btn-proceed" onclick="@GoToPrtnerDoc">
+                                Proceed
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            @if (propertyMasterView.PROPERTY_ID > 0 && bankdetailvm.BANK_ID > 0)
+            {
+                <div style="text-align:center;">
+                    <button class="btn btn-bg-green" style="width:80%;" data-bs-toggle="modal" data-bs-target="#myModal" onclick="@Submit"> Submit <i class="bi bi-chevron-right"></i> </button>
+                </div>
+            }
+            </div>
+
+
+           
+        </div>
+    
+
+
+
+
+}
+
+
+<!-- The Modal -->
+<div class="modal" id="myModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            @* <div class="modal-header">
+                <h4 class="modal-title">Modal Heading</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                Admin have to verify the doduments .
+                Application is in processing.....
+            </div> *@
+
+            <!-- Modal footer -->
+
+
+
+
+            <div class="modal-footer">
+                @if ( propertyMasterView.IS_SUBMIT == 1)
+                {
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal" onclick="@AdminSubmit">Admin Accept</button>
+
+                }
+                @if ( propertyMasterView.IS_VERIFIED == 1)
+                {
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal" onclick="@GoToDashboard" >GoToDashboard</button>
+                }
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .color {
+        color: orangered;
+    }
+</style>
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+</style>
+

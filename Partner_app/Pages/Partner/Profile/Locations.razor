@@ -1,0 +1,204 @@
+﻿@page "/Locations"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Saved Address</h5>
+</div>
+
+<div class="page_content">
+    <!-- SEARCH BAR -->
+    <div class="search-box mb-3">
+        <div class="input-group">
+            <input type="text" class="form-control search-input"
+                    placeholder="Search an area or address">
+            <span class="input-group-text search-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+        </div>
+    </div>
+
+    <!-- QUICK ACTION CARDS -->
+    <div class="d-flex gap-2 mb-4">
+        <a class="quick-card flex-fill" href="/SelectLocation">
+            <div class="quick-icon text-warning">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+            <div class="quick-text">Use Current<br>Location</div>
+        </a>
+
+        <button class="quick-card flex-fill">
+            <div class="quick-icon text-orange">
+                <i class="fa-solid fa-square-plus"></i>
+            </div>
+            <div class="quick-text">Add New<br>Address</div>
+        </button>
+
+        <button class="quick-card flex-fill">
+            <div class="quick-icon text-success">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="quick-text">Request<br>Address</div>
+        </button>
+    </div>
+
+
+    <!-- SAVED ADDRESSES CARD -->
+    <section class="saved-card bg-white rounded-4 shadow-sm p-3 border">
+
+        <!-- Address 1 -->
+        <div class="address-row d-flex align-items-center mb-3">
+            <div class="addr-icon-box me-3">
+                <div class="addr-icon">
+                    <i class="fa fa-briefcase"></i> <br />
+                    <span class="addr-distance">8 m</span>
+                </div>
+
+            </div>
+
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center mb-1">
+                    <h6 class="mb-0 fw-semibold">Work</h6>
+                    <span class="selected-pill ms-2">SELECTED</span>
+                </div>
+                <p class="small text-muted mb-0">
+                    3rd Floor Sampath Software, Isnaar Plaza, 2nd Lane, Dwaraka Nagar,
+                    Visakhapatnam
+                </p>
+            </div>
+
+
+            <button class="btn btn-link text-muted p-0 ms-2 remove_icon">
+                <i class="fa fa-close" style="color:#FC6E5B"></i>
+            </button>
+
+        </div>
+
+        <hr class="my-2">
+
+        <!-- Address 2 -->
+        <div class="address-row d-flex align-items-center mb-3">
+            <div class="addr-icon-box me-3">
+                <div class="addr-icon">
+                    <i class="fa-solid fa-people-roof"></i> <br />
+                    <span class="addr-distance">5.5 km</span>
+                </div>
+             
+            </div>
+
+            <div class="flex-grow-1">
+                <h6 class="mb-1 fw-semibold">Hanvika</h6>
+                <p class="small text-muted mb-0">
+                    39-9-18/1, Tenneti Nagar, Madhavadhara, Tenneti Nagar, Muralinagar,
+                    Visakhapatnam
+                </p>
+            </div>
+
+            <button class="btn btn-link text-muted p-0 ms-2 remove_icon">
+                <i class="fa fa-close" style="color:#FC6E5B"></i>
+            </button>
+        </div>
+
+        <hr class="my-2">
+
+        <!-- Address 3 -->
+        <div class="address-row d-flex align-items-center">
+            <div class="addr-icon-box me-3">
+                <div class="addr-icon">
+                    <i class="fa-solid fa-house"></i> <br />
+                    <span class="addr-distance">5.5 km</span>
+                </div>
+               
+            </div>
+
+            <div class="flex-grow-1">
+                <h6 class="mb-1 fw-semibold">Home</h6>
+                <p class="small text-muted mb-0">
+                    29-9-18/1, Tenneti Nagar, Muralinagar, Madhavadhara,
+                    Visakhapatnam, Andhra Pradesh
+                </p>
+            </div>
+
+            <button class="btn btn-link text-muted p-0 ms-2 remove_icon">
+                <i class="fa fa-close" style="color:#FC6E5B"></i>
+            </button>
+        </div>
+
+        <hr class="my-2">
+        
+        
+
+        <div class="collapse" id="collapseExample">
+            <div class="card card-body p-0 border-0">
+                <!-- Address 3 -->
+                <div class="address-row d-flex align-items-center">
+                    <div class="addr-icon-box me-3">
+                        <div class="addr-icon">
+                            <i class="fa-solid fa-house"></i> <br />
+                            <span class="addr-distance">5.5 km</span>
+                        </div>
+
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1 fw-semibold">Home</h6>
+                        <p class="small text-muted mb-0">
+                            29-9-18/1, Tenneti Nagar, Muralinagar, Madhavadhara,
+                            Visakhapatnam, Andhra Pradesh
+                        </p>
+                    </div>
+
+                    <button class="btn btn-link text-muted p-0 ms-2 remove_icon">
+                        <i class="fa fa-close" style="color:#FC6E5B"></i>
+                    </button>
+                </div>
+
+                <hr class="my-2">
+
+
+                <!-- Address 1 -->
+                <div class="address-row d-flex align-items-center mb-3">
+                    <div class="addr-icon-box me-3">
+                        <div class="addr-icon">
+                            <i class="fa fa-briefcase"></i> <br />
+                            <span class="addr-distance">8 m</span>
+                        </div>
+
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center mb-1">
+                            <h6 class="mb-0 fw-semibold">Work</h6>
+                            <span class="selected-pill ms-2">SELECTED</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            3rd Floor Sampath Software, Isnaar Plaza, 2nd Lane, Dwaraka Nagar,
+                            Visakhapatnam
+                        </p>
+                    </div>
+
+
+                    <button class="btn btn-link text-muted p-0 ms-2 remove_icon">
+                        <i class="fa fa-close" style="color:#FC6E5B"></i>
+                    </button>
+
+                </div>
+
+              
+
+
+            </div>
+        </div>
+
+        <!-- View all -->
+        <div class="text-center mt-3  border-top">
+            <spab class="small text-orange fw-semibold" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                View all <i class="fa-solid fa-chevron-down ms-1"></i>
+            </spab>
+        </div>
+    </section>
+
+</div>

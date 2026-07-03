@@ -1,0 +1,193 @@
+﻿@page "/Profile_Home"
+
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom head page_header">
+    <button class="btn btn-link p-0 text-white" aria-label="Back" onclick="@BackToDashboard">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Profile</h5>
+</div>
+
+<div class="page_content">
+    <!-- PROFILE TOP -->
+    <div class="d-flex gap-2 justify-content-around align-items-center text-center bg-pale-green rounded-3 shadow-sm py-2 mb-3">
+        @*   <div class="position-relative d-inline-block">
+           
+          
+                <img class=" avatar rounded-circle-50 d-flex align-items-center justify-content-center  profile-img" src="css/images/Profile_Icon.png" />
+
+           
+            <button class="btn camera-btn d-flex align-items-center justify-content-center" onchange="@OnImageSelected">
+                <i class="fa-solid fa-camera"></i>
+            </button>
+        </div> *@
+
+        <div class="position-relative d-inline-block">
+            <img class="avatar rounded-circle-50 d-flex align-items-center justify-content-center profile-img"
+                 src="@(
+                 !string.IsNullOrEmpty(userMasterViewModels?.ProfileImage)
+                     ? userMasterViewModels.ProfileImage
+                     : "css/images/Profile_Icon.png"
+          )" />
+
+            <InputFile OnChange="OnImageSelected"
+                       id="profileUpload"
+                       hidden />
+            <label for="profileUpload"
+                   class="btn camera-btn d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-camera"></i>
+            </label>
+
+        </div>
+        <div class="profile-details">
+         
+                <div class="d-flex gap-3">
+                <h5 class="mb-0 fw-bold">@userMasterViewModels.UserName</h5>
+                    <span class="badge green-badge">Verified</span>
+                    @* <span class="badge red-badge">Not Verified</span> *@
+                </div>
+
+                @* <div class="d-flex gap-3 mt-1">
+                    <span class="mb-0 fs-7">Hotel Name Here</span>
+                    <span class="mb-0 fs-7 "><i class="fa fa-star" style="color:#ffca00"></i>&nbsp;4.7 (15 orders)</span>
+
+                </div> *@
+                <div class="text-start mt-1 fs-7">
+                <p class="small text-muted m-0"><i class="bi bi-envelope me-2"></i>@userMasterViewModels.Email</p>
+                <p class="small text-muted m-0"><i class="bi bi-telephone me-2"></i> +91 @userMasterViewModels.PhoneNumber</p>
+                    @* <p class="small text-muted m-0"><i class="bi bi-geo-alt me-2"></i> Member since January 2024</p> *@
+                </div>
+
+
+                @*   <div class="mt-2">
+                <span class="premium-pill"><i class="fa-solid fa-star me-2"></i> Premium Member</span>
+            </div> *@
+            
+        </div>
+    </div>
+
+
+    <!--list of settings -->
+
+    <div class="list-group settings-list">
+
+        @* <a class="text-decoration-none" href="/AccountSettings">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-orange">👤</div>
+                    <div class="prof-info-item">
+                        <span>Account Settings</span>
+                        <small>Edit profile, change password</small>
+                    </div>
+                </div>
+                <span>›</span>
+            </div>
+        </a> *@
+
+        <a class="text-decoration-none" href="/BusinessDetails">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-red">🛠</div>
+                    <div class="prof-info-item">
+                        <span>Business Details</span>
+                        <small>Update business information</small>
+                    </div>
+                </div>
+
+                <span>›</span>
+            </div>
+        </a>
+
+        @*         <a class="text-decoration-none" href="/Notifications_Settings">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-yellow">🔔</div>
+                    <div class="prof-info-item">
+                        <span>Notification Settings</span>
+                        <small>Manage notification preferences</small>
+                    </div>
+                </div>
+
+                <span>›</span>
+            </div>
+        </a> *@
+
+
+
+        @*   <a class="text-decoration-none" href="/PaymentSettings">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-green">💳</div>
+                    <div class="prof-info-item">
+                        <span>Payment Settings</span>
+                        <small>Bank details, payment methods</small>
+                    </div>
+                </div>
+           
+                <span>›</span>
+            </div>
+        </a> *@
+        <div class="setting-item">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-blue">🛡</div>
+                <div class="prof-info-item">
+                    <span>Privacy & Security</span>
+                    <small>Security settings, privacy policy</small>
+                </div>
+            </div>
+
+            <span>›</span>
+        </div>
+
+        <div class="setting-item">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-purple">❓</div>
+                <div class="prof-info-item">
+                    <span>Help & Support</span>
+                    <small>FAQs, contact support</small>
+                </div>
+            </div>
+
+            <span>›</span>
+        </div>
+
+        <div class="setting-item">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-gray">📄</div>
+                <div class="prof-info-item">
+                    <span>Terms & Conditions</span>
+                    <small>Legal documents, policies</small>
+                </div>
+            </div>
+
+            <span>›</span>
+        </div>
+        @* <a class="text-decoration-none" href="Manage_ShareTypes">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-gray">⚙️</div>
+                    <div class="prof-info-item">
+                        <span>Share Types</span>
+                        <small>Manage Share Types</small>
+                    </div>
+                </div>
+                <span>›</span>
+            </div>
+        </a> *@
+       
+
+        <div class="setting-item" @onclick="Logout">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-gray">📄</div>
+                <div class="prof-info-item">
+                    <span>Logout</span>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+</div>

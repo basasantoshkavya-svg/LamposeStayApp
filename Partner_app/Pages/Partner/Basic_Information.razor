@@ -1,0 +1,584 @@
+﻿@page "/Basic_Information/{paraid?}/{RTypeId?}"
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" onclick="@Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Property Information</h5>
+</div>
+
+<div class="page_content">
+    <EditForm Model="PropertyMasterVM" OnValidSubmit="PropertyHandleSumbit">
+        <DataAnnotationsValidator />
+        <!-- Basic Details -->
+        <div class="custom-card mb-3">
+            <h6 class="fs-6 mb-3">Basic Details</h6>
+
+            <div class="input-info mb-2">
+                <label class="in-lbl fs-8">Owners Full Name</label>
+                <input class="form-control" placeholder="Owners Full Name" @bind="PropertyMasterVM.OWNER_NAME" />
+                <ValidationMessage For="(() => PropertyMasterVM.OWNER_NAME)"></ValidationMessage>
+            </div>
+
+            <div class="input-info mb-2">
+                <label class="in-lbl fs-8">Property Name</label>
+                <input class="form-control" placeholder="Property Name" @bind="PropertyMasterVM.PROPERTY_NAME" />
+                <ValidationMessage For="(() => PropertyMasterVM.PROPERTY_NAME)"></ValidationMessage>
+            </div>
+            @*  <button class="location-btn mt-1" >
+                    Add Restaurant Location &nbsp; <i class="bi bi-arrow-right"></i>
+                </button> *@
+            @*  <button class="location-btn mt-1"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#demo">
+                Add Restaurant Location &nbsp; <i class="bi bi-arrow-right"></i>
+            </button> *@
+
+            <button type="button"
+                    class="location-btn mt-1"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#demo">
+                Add Restaurant Location &nbsp; <i class="bi bi-arrow-right"></i>
+            </button>
+            @if (ShowLocationError)
+            {
+                <div class="validation-message">Please complete location details</div>
+            }
+        </div>
+
+        <!-- Basic Details -->
+        <div class="custom-card mb-3">
+            <h6 class="fs-6 mb-1">Contact Details</h6>
+            <p class="text-muted fs-8 mb-3">
+                To get updates on payments, customer complaints, order acceptance,
+                etc.
+            </p>
+
+            <div class="input-info mb-2">
+                <label class="in-lbl fs-8">Enter Email</label>
+                <input class="form-control" placeholder="Email address" @bind="PropertyMasterVM.EMAIL" />
+                <p class="fs-8 text-muted">You will receive a verification mail on this ID</p>
+                <ValidationMessage For="(() => PropertyMasterVM.EMAIL)"></ValidationMessage>
+            </div>
+
+            <div class="input-info mb-2">
+                <label class="in-lbl fs-8">Mobile Number</label>
+                <input class="form-control" placeholder="Enter Mobile Number" @bind="PropertyMasterVM.PHONE_NUMBER" />
+                <ValidationMessage For="(() => PropertyMasterVM.PHONE_NUMBER)"></ValidationMessage>
+            </div>
+
+            <hr />
+            <p class="text-muted fs-8 ">
+                Provide your <b> WhatsApp number </b> to get insights on ratings, menu, etc.
+            </p>
+
+            <div class="d-flex gap-3 align-items-center mb-2">
+
+                <input class="form-check-input"
+                       type="radio"
+                       name="whatsappOption"
+                       value="Same"
+                       checked="@(!IsWhatsAppNum)"
+                       @onchange="SameWhatsAppSelected" />
+
+                <label class="form-check-label fs-8">
+                    My WhatsApp number is same as above
+                </label>
+
+            </div>
+
+            <!-- Different Radio -->
+
+
+            <div class="d-flex gap-3 align-items-center">
+
+                <input class="form-check-input"
+                       type="radio"
+                       name="whatsappOption"
+                       checked="@IsWhatsAppNum"
+                       @onchange="DifferentWhatsAppSelected" />
+
+                <label class="form-check-label fs-8">
+                    I have a different WhatsApp number
+                </label>
+
+            </div>
+
+            @if (IsWhatsAppNum == true)
+            {
+                <!-- WhatsApp Input -->
+                <div class="input-info mb-2">
+
+                    <label class="in-lbl fs-8">
+                        WhatsApp Number
+                    </label>
+
+                    <input class="form-control" placeholder="Enter WhatsApp Number" @bind="PropertyMasterVM.WhatsApp_Number" /> @* onchange="@OnChangeWhatsAppNumber" *@
+                  
+                </div>
+            }
+            @if (ShowWhatsAppError)
+            {
+                <div class="validation-message">Enter WhatsApp number</div>
+            }
+        </div>
+        @*     <div class="custom-card mb-3">
+            <div class="d-flex gap-3 align-items-center">
+
+                <input class="form-check-input"
+                       type="checkbox" checked="@(PropertyMasterVM.is_mess == 1)"
+                       @onchange="OnclickMess" />
+
+                <label class="form-check-label fs-8">
+                    I Mess Avalable
+                </label>
+                @if (MessPriceDialog == true)
+                {
+                    <input type="text" class="form-control" placeholder="₹ 00.00" @bind="@PropertyMasterVM.mess_price" />
+                }
+
+            </div>
+        </div> *@
+        <div class="custom-card mb-3">
+            <div class="d-flex gap-3 align-items-center">
+
+                <input class="form-check-input"
+                       type="checkbox"
+                       checked="@(PropertyMasterVM.is_mess == 1)"
+                       @onchange="OnclickMess" />
+
+                <label class="form-check-label fs-8">
+                    Mess Avalable
+                </label>
+
+                @if (PropertyMasterVM.is_mess == 1)
+                {
+                    <input type="number"
+                           class="form-control"
+                           placeholder="₹ 00.00"
+                           style="width:64%"
+                           @bind="PropertyMasterVM.mess_price" />
+
+                    <ValidationMessage For="(() => PropertyMasterVM.mess_price)" />
+                }
+
+            </div>
+        </div>
+        <!-- Aminities Days -->
+        <div class="custom-card mb-3">
+            <div class="d-flex justify-content-between align-items-baseline" data-bs-toggle="collapse" data-bs-target="#aminities">
+                <h6 class="fs-6 m-0">Select Aminities</h6>
+                <span class="select-all"><i class="bi bi-chevron-down"></i></span>
+            </div>
+            <div id="aminities" class="collapse">
+                <div class="row mt-2">
+                    @foreach (var items in AmenityList)
+                    {
+                        <div class="col-6">
+                            <div class="form-check d-flex">
+                                <input type="checkbox" class="form-check-input me-3" @bind="items.IsSelected" />
+                                <label for="wifi">@items.AMENITY_NAME</label>
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+            @if (ShowAmenityError)
+            {
+                <div class="validation-message">Select  amenities</div>
+            }
+        </div>
+
+
+        <!-- Room Type-->
+        <div class="custom-card mb-3">
+            <div class="d-flex justify-content-between align-items-baseline" data-bs-toggle="collapse" data-bs-target="#roomType">
+                <h6 class="fs-6 m-0">Selec Room Type</h6>
+                <span class="select-all"><i class="bi bi-chevron-down"></i></span>
+            </div>
+            <div id="roomType" class="collapse">
+
+                <div class="row mt-3">
+                    @foreach (var items in ShareTypeList)
+                    {
+                        <div class="col-6">
+
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex gap-1">
+                                    <input type="checkbox" class="form-check" @bind="items.IsSelected" />
+                                    <label class="" style="width:60px;">@items.SHARING_TYPE Share</label>
+                                </div>
+                                @if (items.IsSelected)
+                                {
+                                    <input type="number"
+                                           class="form-control"
+                                           placeholder="₹ 00.00"
+                                           @bind="items.Cost" />
+                                }
+                            </div>
+
+                        </div>
+
+                     
+                    }
+                </div>
+                @if (ShowRoomCostError && ShareTypeList.Any(x => x.IsSelected && (x.Cost == null || x.Cost <= 0)))
+                {
+                    <div class="validation-message">Enter valid cost for selected room type</div>
+                }
+            </div>
+            @if (ShowRoomTypeError)
+            {
+                <div class="validation-message">Select at least one room type</div>
+            }
+        </div>
+        <div class="custom-card mb-3">
+            <div class="d-flex gap-3 align-items-center col-`10 my-7">
+                <lable>Price Per Day</lable>
+                <input type="number"
+                       class="form-control"
+                       placeholder="₹ 00.00"
+                       style="width:64%"
+                       @bind="PropertyMasterVM.MIN_PRICE_PER_DAY" />
+
+               
+            </div>
+            <ValidationMessage For="(() => PropertyMasterVM.MIN_PRICE_PER_DAY)" />
+        </div>
+        <!-- Hostel Type-->
+
+        <div class="custom-card mb-3">
+            <div class="d-flex justify-content-between align-items-baseline" data-bs-toggle="collapse" data-bs-target="#HostalType">
+                <h6 class="fs-6 m-0">Hostal Type</h6>
+                <span class="select-all"><i class="bi bi-chevron-down"></i></span>
+            </div>
+            <div id="HostalType" class="collapse">
+                <div class="row mt-2">
+                    @foreach (var item in HostalTypeList)
+                    {
+                        <div class="col-6">
+
+                            <div class="form-check d-flex">
+                                <input type="radio"
+                                       class="form-check-input me-3"
+                                       name="HostelType"
+                                       value="@item.MfId"
+                                       checked="@(PropertyMasterVM.GENDER_TYPE == item.MfId)"
+                                       @onchange="() => OnHostalSelect(item.MfId)" />
+                                <label>@item.ParameterValue</label>
+                            </div>
+                           
+                        </div>
+                    }
+                </div>
+               
+            </div>
+            @if (ShowGenderTypeError)
+            {
+                <div class="validation-message">Select Gender Type</div>
+            }
+        </div>
+        <!-- Upload Files -->
+        <div class="">
+            <button class="location-btn mt-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#UploadProFiles">
+                Add Property Photos &nbsp; <i class="bi bi-arrow-right"></i>
+            </button>
+            @if (ShowImageError)
+{
+                <span class="validation-message"> Upload photo is required to complete your account setup</span>
+}
+        </div>
+
+        <button class="btn btn-bg-green mt-3" type="submit">Proceed</button>
+
+
+
+
+    </EditForm>
+
+
+</div>
+
+
+
+@* <div class="offcanvas offcanvas-bottom location-bottom-canvas" id="demo">
+    <div class="offcanvas-header">
+        <h1 class="offcanvas-title">Add Location</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="card location-card">
+            <h6>Address Details</h6>
+            <p class="text-muted small">
+                Provide accurate details to ensure timely delivery of food to your
+                customers
+            </p>
+                <button class="btn btn-outline-primary w-100" @onclick="CallLocation">
+                    📍 Use Current Location
+                </button>
+           
+            <div class="row g-3">
+                <div class="col-12">
+                    <label>Building Name *</label>
+                    <input class="form-control" @bind="PropertyMasterVM.ADDRESS_LINE1" />
+                </div>
+                <div class="col-12">
+                     <label>State *</label>
+                    <input id="stateSearch"
+                           class="form-control"
+                           placeholder="Search State..."
+                           @bind="PropertyMasterVM.STATE" />
+                </div>
+                <div class="col-12">
+                     <label>City *</label>
+                    <input id="citySearch"
+                           class="form-control"
+                           placeholder="Search City..."
+                           @bind="PropertyMasterVM.CITY" />
+                </div>
+                <div class="col-12">
+                    <label>Pincode *</label>
+                    <input class="form-control" @bind="PropertyMasterVM.PINCODE" />
+                </div>
+                <div class="col-12">
+                    <label>Complete Address</label>
+                    <textarea class="form-control" rows="3" @bind="PropertyMasterVM.ADDRESS"></textarea>
+                </div>
+            </div>
+            <div class="map-box mt-3">
+                <div id="map" style="height:250px; width:100%; border-radius:12px;"></div>
+
+            </div>
+        </div>
+    </div>
+</div> *@
+
+<div class="offcanvas offcanvas-bottom location-bottom-canvas" id="demo">
+    <div class="offcanvas-header">
+        <h1 class="offcanvas-title">Add Location</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="card location-card">
+            <h6>Address Details</h6>
+            <p class="text-muted small">
+                Provide accurate details to ensure timely delivery of food to your
+                customers
+            </p>
+            <button class="btn btn-outline-primary w-100" @onclick="CallLocation">
+                📍 Use Current Location
+            </button>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <label>Building Name *</label>
+                    <input class="form-control" @bind="PropertyMasterVM.ADDRESS_LINE1" />
+                </div>
+
+                @*  <div class="col-5">
+                    <label>Area</label>
+                    <input class="form-control" @bind="PropertyMasterVM.ADDRESS_LINE2" />
+                </div> *@
+
+                @*  <div class="col-12">
+                    <label>Building/Mall/Complex Name *</label>
+                    <input class="form-control" />
+                </div> *@
+                <div class="col-12">
+                    <label>State *</label>
+                    <input id="stateSearch"
+                           class="form-control"
+                           placeholder="Search State..."
+                           @bind="PropertyMasterVM.STATE" />
+                </div>
+                <div class="col-12">
+                    <label>City *</label>
+                    <input id="citySearch"
+                           class="form-control"
+                           placeholder="Search City..."
+                           @bind="PropertyMasterVM.CITY" />
+                </div>
+                <div class="col-12">
+                    <label>Pincode *</label>
+                    <input class="form-control" @bind="PropertyMasterVM.PINCODE" />
+                </div>
+                @*   <div class="col-12">
+                    <label>Latitude </label>
+                    <input class="form-control" @bind="PropertyMasterVM.LATITUDE" />
+                </div>
+                <div class="col-12">
+                    <label>Longititude </label>
+                    <input class="form-control" @bind="PropertyMasterVM.LONGITUDE" />
+                </div> *@
+                <div class="col-12">
+                    <label>Complete Address</label>
+                    <textarea class="form-control" rows="3" @bind="PropertyMasterVM.ADDRESS"></textarea>
+                </div>
+            </div>
+
+            <!-- MAP PREVIEW -->
+            @*  <div class="map-box mt-3">
+                <iframe src="https://maps.google.com/maps?q=Visakhapatnam&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"> </iframe>
+                <button class="btn edit-map-btn">Edit Map Location</button>
+            </div> *@
+            <div class="map-box mt-3">
+
+                <div id="map"
+                     style="height:250px;
+                width:100%;
+                border-radius:12px;">
+                </div>
+
+          @*       <button type="button"
+                        class="btn btn-dark w-100 mt-2"
+                        onclick="openFullMap()">
+
+                    Edit Map Location
+
+                </button> *@
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-bottom location-bottom-canvas" id="UploadProFiles">
+    <div class="offcanvas-header">
+        <h1 class="offcanvas-title">Add Photos</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <section class="upload-section">
+            <div class="upload-card">
+                <h2>Upload Your Photos</h2>
+                <p class="text-muted">Click the button below to select files</p>
+
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">
+                        <i class="bi bi-upload"></i>
+                        Select Photos
+                    </button>
+                    <InputFile OnChange="OnMultipleImagesSelected" multiple accept="image/*" />
+                </div>
+
+                <p class="upload-meta">
+                    Supports JPG, PNG,
+                    &nbsp;·&nbsp; Max 10 MB each
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Label -->
+        <div class="section-label my-3">
+            <span>Uploaded Photos</span>
+        </div>
+
+        <!-- Image Grid -->
+        <section class="gallery-section">
+
+            <div class="gallery-grid">
+
+                @for (int i = 0; i < ImageList.Count; i++)
+                {
+                    var img = ImageList[i];
+
+                    <div class="img-card position-relative">
+
+                        <img src="@img.IMAGE_URL" />
+
+                        <div class="overlay">
+                            <span class="overlay-label">Image @(i + 1)</span>
+                        </div>
+
+                        <i class="bi bi-trash remove-img-btn"
+                           @onclick="() => RemoveImage(img)">
+                        </i>
+
+                    </div>
+                }
+
+                @for (int i = ImageList.Count; i < MaxImages; i++)
+                {
+                    <div class="img-placeholder">
+                        <i class="bi bi-upload"></i>
+                        <span>Empty slot</span>
+                    </div>
+                }
+
+            </div>
+
+     
+        </section>
+
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-bottom"
+     id="fullMap"
+     style="height:100vh; z-index:99999;">
+
+    <div class="offcanvas-header border-bottom">
+
+        <button type="button"
+                class="btn btn-link text-dark"
+                data-bs-dismiss="offcanvas">
+
+            Back
+
+        </button>
+
+        <h5 class="m-0">
+            Select Location
+        </h5>
+
+    </div>
+
+    <div class="p-2">
+
+        <input id="mapSearch"
+               class="form-control mb-2"
+               placeholder="Search location..." />
+
+        <!-- 🔥 CURRENT LOCATION BUTTON -->
+        <button type="button"
+                class="btn btn-outline-primary w-100"
+                onclick="moveToCurrentLocation()">
+
+            📍 Use Current Location
+
+        </button>
+
+    </div>
+
+    <div id="fullMapCanvas"
+         style="height:80vh;
+                width:100%;">
+    </div>
+
+    <div class="p-2">
+
+        <button type="button"
+                class="btn btn-primary w-100"
+                onclick="confirmLocation()">
+
+            Confirm Location
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+
+    .pac-container {
+        z-index: 9999 !important;
+    }
+</style>

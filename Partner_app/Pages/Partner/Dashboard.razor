@@ -1,0 +1,264 @@
+﻿@page "/Dashboard/{PropertyId}"
+
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom bg-custome page_header">
+   @*  <button class="btn btn-link p-0" aria-label="Back">
+        <i class="fa-solid fa-arrow-left fs-5 text-white"></i>
+    </button> *@
+    <h5 class="w-100 text-center m-0 fw-semibold">Dashboard</h5>
+    @* <label class="switch">
+        <input type="checkbox"
+               checked="@isActive"
+               @onchange="OnToggleChanged">
+        <span class="slider"></span>
+    </label> *@
+</div>
+
+
+<div class="page_content">
+        @* ------------------------------Stay Dashboard ------------------------------------ *@
+
+        <div class="stay-dash">
+            <!-- Stats Grid -->
+           @*  <div class="stats-grid mt-2">
+                <div class="stat-box">
+                    <span class="alert-badge">Action Needed</span>
+                    <div class="stat-icon orders">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon confirmed">
+                        <i class="bi bi-patch-check"></i>
+                    </div>
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Confirmed</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon revenue">
+                        <i class="bi bi-currency-rupee"></i>
+                    </div>
+                    <div class="stat-number">₹300</div>
+                    <div class="stat-label">Revenue</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon completed">
+                        <i class="bi bi-bell"></i>
+                    </div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">New Request</div>
+                </div>
+            </div> *@
+
+
+        <div class="stats-grid mt-2" @onclick="@(() => NavigateToPage("ManageBooking"))">
+            <div class="stat-box">
+               @*  <span class="alert-badge">New!</span> *@
+                <div class="stat-icon orders">
+                    <i class="bi bi-cart-check-fill"></i>
+                </div>
+                <div class="stat-number">@TotalBookingCount</div>
+                <div class="stat-label">Bookings</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon revenue">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+                <div class="stat-number">₹300</div>
+                <div class="stat-label">Revenue</div>
+            </div>
+        </div>
+        <a class="text-decoration-none">
+            <div class="menu-card">
+                <div class="d-flex align-items-center">
+                    <div class="dash-icon icon-purple">
+                        <i class="bi bi-house-door"></i>
+                    </div>
+                    <div>
+                        <p class="menu-title">You Are</p>
+                        <p class="menu-subtitle">Online  /  Offline</p>
+                    </div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox"
+                           checked="@isActive"
+                           @onchange="OnToggleChanged">
+                    <span class="slider"></span>
+                    @* <span class="toggle-knob"></span> *@
+                </label>
+
+
+            </div>
+        </a>
+            <!-- root cards -->
+        <a class="text-decoration-none"  @onclick="@(() => NavigateToPage("ManageBooking"))">
+                <div class="menu-card">
+                    <div class="d-flex align-items-center">
+                    <div class="dash-icon icon-purple">
+                            <i class="bi bi-house-door"></i>
+                        </div>
+                        <div>
+                            <p class="menu-title">Manage Booking</p>
+                        <p class="menu-subtitle">@TotalBookingCount pending Requests</p>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </div>
+            </a>
+
+            @* <a class="text-decoration-none" href="/RaiseComplaints">
+                <div class="menu-card">
+                    <div class="d-flex align-items-center">
+                        <div class="dash-icon icon-red">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </div>
+                        <div>
+                            <p class="menu-title">Raise Complaint</p>
+                            <p class="menu-subtitle">Report Hostal issues</p>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </div>
+            </a> *@
+
+        <a class="text-decoration-none" @onclick="@(() => NavigateToPage("MyComplaints"))">
+                <div class="menu-card">
+                    <div class="d-flex align-items-center">
+                    <div class="dash-icon icon-purple">
+                            <i class="bi bi-card-text"></i>
+                        </div>
+                        <div>
+                            <p class="menu-title">My Complaints</p>
+                            <p class="menu-subtitle">Track Complaint issues</p>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </div>
+            </a>
+
+        <a class="text-decoration-none" @onclick="@(() => NavigateToPage("ReferFriend"))">
+            <div class="menu-card">
+                <div class="d-flex align-items-center">
+                    <div class="dash-icon icon-purple">
+                        <i class="bi bi-card-text"></i>
+                    </div>
+                    <div>
+                        <p class="menu-title"> Refer And Invite</p>
+                        <p class="menu-subtitle">Invite a Friend</p>
+                    </div>
+                </div>
+                <i class="bi bi-chevron-right text-muted"></i>
+            </div>
+        </a>
+
+
+        <a class="text-decoration-none">
+            <div class="custom-menu-card">
+                <div class="d-flex justify-content-between align-items-baseline" data-bs-toggle="collapse" data-bs-target="#roomType" aria-expanded="true">
+                    <div class="d-flex align-items-center">
+                        <div class="dash-icon icon-purple">
+                            <i class="bi bi-card-text"></i>
+                        </div>
+                        <div>
+                            <p class="menu-title">Manage Share Types</p>
+                            <p class="menu-subtitle">Enable & Disable Share types </p>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-down text-muted"></i>
+                </div>
+                
+
+                <div id="roomType" class="collapse " style="">
+                   
+                        <div class="row mt-3">
+                        @foreach (var item in RoomList)
+                        {
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="share-status">
+                                        <label class="" style="width:60px;">@item.ROOM_TYPE_ID Share</label>
+                                        <label class="switch">
+                                            <input type="checkbox"
+                                                   checked="@(item.ACTIVE == 1)"
+                                                   @onchange="() => ShareToggle(item)">
+                                            <span class="slider"></span>
+                                            @* <span class="toggle-knob"></span> *@
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                    
+                    
+                    <div class="text-end" @onclick="@(() => NavigateToPage("Manage_ShareTypes"))">
+                       
+                            <label class="manage-lbl"> <i class="bi bi-gear"></i> Manage Share Type</label>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+     @*    <a class="text-decoration-none" >
+                <div class="menu-card">
+                    <div class="d-flex align-items-center">
+                        <div class="dash-icon icon-purple">
+                            <i class="bi bi-currency-rupee"></i>
+                        </div>
+                        <div>
+                            <p class="menu-title">Revenue Report</p>
+                            <p class="menu-subtitle">View Earning</p>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </div>
+            </a> *@
+
+
+            <!-- Recent Orders -->
+          @*   <section class="recent-orders">
+                <h6 class="section-title">Recent Booking</h6>
+
+                <div class="order-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="order-name">John Doe</div>
+                        <span class="status-badge status-preparing">preparing</span>
+                    </div>
+                    <div class="order-details">SunShine Hostal • ₹2500</div>
+                </div>
+
+                <div class="order-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="order-name">Keerthi Priya</div>
+                        <span class="status-badge status-pending">pending</span>
+                    </div>
+                    <div class="order-details">The Confort Ladies Hostal • ₹7000</div>
+                </div>
+
+                <div class="order-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="order-name">Pooja Vasamshetti</div>
+                        <span class="status-badge status-pending">pending</span>
+                    </div>
+                    <div class="order-details">Queens Hostal • ₹5000</div>
+                </div>
+            </section> *@
+
+        </div>
+  
+
+</div>
+
+<style>
+    body {
+        background: #f4faf6;
+    }
+</style>

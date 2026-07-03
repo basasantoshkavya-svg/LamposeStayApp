@@ -1,0 +1,934 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\dashboard.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\dashboard.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\documenttracking.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\documenttracking.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\documenttracking.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\documenttracking.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\loginservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\loginservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\stayin\\sharetypeservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\stayin\\sharetypeservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\stayin\\propertymasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\stayin\\propertymasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\staydashboard\\managebooking.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\staydashboard\\managebooking.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\staydashboard\\managebooking.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\staydashboard\\managebooking.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\viewmodels\\food\\restauranttypemasterviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\viewmodels\\food\\restauranttypemasterviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\firebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\firebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\viewmodels\\stay\\propertymasterviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\viewmodels\\stay\\propertymasterviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\ifirebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\ifirebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\bankdetailsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\bankdetailsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\iloginservices.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\iloginservices.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\stayin\\ipropertymasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\stayin\\ipropertymasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\viewmodels\\stay\\amenity_mappingviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\viewmodels\\stay\\amenity_mappingviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\stayin\\iamenitymappingservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\stayin\\iamenitymappingservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\basic_information.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\basic_information.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\staydashboard\\mycomplaints.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\staydashboard\\mycomplaints.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\business_type_selector.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\business_type_selector.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\partner_documents.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\partner_documents.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\loginforms\\getstarted.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\loginforms\\getstarted.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\loginforms\\getstarted.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\loginforms\\getstarted.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\wwwroot\\css\\stylesheet.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\wwwroot\\css\\stylesheet.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\wwwroot\\css\\refer.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\wwwroot\\css\\refer.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\partner_app.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\partner_app.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\staydashboard\\referfriend.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\staydashboard\\referfriend.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\staydashboard\\referfriend.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\staydashboard\\referfriend.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\staydashboard\\mycomplaints.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\staydashboard\\mycomplaints.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\staydashboard\\raisecomplaints.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\staydashboard\\raisecomplaints.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\basic_information.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\basic_information.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\referalservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\referalservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\ireferalservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\ireferalservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\utilities\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\utilities\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\profile\\profile_home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\profile\\profile_home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\profile\\profile_home.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\profile\\profile_home.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\profile\\businessdetails.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\profile\\businessdetails.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\profile\\businessdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\profile\\businessdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\viewmodels\\common\\referalviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\viewmodels\\common\\referalviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\profile\\manage_sharetypes.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\profile\\manage_sharetypes.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\profile\\notifications_settings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\profile\\notifications_settings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\profile\\manage_sharetypes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\profile\\manage_sharetypes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\stayin\\bookingmasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\stayin\\bookingmasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\stayin\\complainservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\stayin\\complainservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\notifications.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\notifications.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\imageservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\imageservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\notifications.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\notifications.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\pages\\partner\\locationdetector.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\pages\\partner\\locationdetector.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\services\\common\\iimageservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\services\\common\\iimageservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|c:\\kavya\\lampose\\lampose stay\\partner_app\\partner_app\\viewmodels\\stay\\sharetypeviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{978ACD13-7F6C-4EF5-9C31-EFBB10972888}|Partner_app\\Partner_app.csproj|solutionrelative:partner_app\\viewmodels\\stay\\sharetypeviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dashboard.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Dashboard.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Dashboard.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Dashboard.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Dashboard.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T11:39:39.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LoginServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\LoginServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\LoginServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\LoginServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\LoginServices.cs",
+              "ViewState": "AgIAAAYBAAAAAAAAAAAqwB0BAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T04:51:51.474Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Dashboard.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Dashboard.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Dashboard.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Dashboard.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Dashboard.razor",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAAAEoAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T10:16:55.296Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ManageBooking.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACYAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T07:26:00.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ManageBooking.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\StayDashBoard\\ManageBooking.razor.cs",
+              "ViewState": "AgIAAFsBAAAAAAAAAAAiwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T08:27:59.912Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DocumentTracking.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\DocumentTracking.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\DocumentTracking.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\DocumentTracking.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\DocumentTracking.razor",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAHsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-05T06:33:52.655Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PropertyMasterServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\PropertyMasterServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\StayIn\\PropertyMasterServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\PropertyMasterServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\StayIn\\PropertyMasterServices.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAqwFwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T10:14:47.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ShareTypeServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\ShareTypeServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\StayIn\\ShareTypeServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\ShareTypeServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\StayIn\\ShareTypeServices.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAqwDwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T11:08:38.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DocumentTracking.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\DocumentTracking.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\DocumentTracking.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\DocumentTracking.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\DocumentTracking.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T06:34:53.776Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PropertyMasterViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Stay\\PropertyMasterViewModels.cs",
+              "RelativeDocumentMoniker": "Partner_app\\ViewModels\\Stay\\PropertyMasterViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Stay\\PropertyMasterViewModels.cs",
+              "RelativeToolTip": "Partner_app\\ViewModels\\Stay\\PropertyMasterViewModels.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAkwCMAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T11:33:12.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "RestaurantTypeMasterViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Food\\RestaurantTypeMasterViewModels.cs",
+              "RelativeDocumentMoniker": "Partner_app\\ViewModels\\Food\\RestaurantTypeMasterViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Food\\RestaurantTypeMasterViewModels.cs",
+              "RelativeToolTip": "Partner_app\\ViewModels\\Food\\RestaurantTypeMasterViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T07:25:23.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FirebaseStorageService.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\FirebaseStorageService.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\FirebaseStorageService.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\FirebaseStorageService.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\FirebaseStorageService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T04:14:37.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IFirebaseStorageService.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\IFirebaseStorageService.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\IFirebaseStorageService.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\IFirebaseStorageService.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\IFirebaseStorageService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T04:14:38.062Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IPropertyMasterServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\IPropertyMasterServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\StayIn\\IPropertyMasterServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\IPropertyMasterServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\StayIn\\IPropertyMasterServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T09:33:16.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Amenity_MappingViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Stay\\Amenity_MappingViewModels.cs",
+              "RelativeDocumentMoniker": "Partner_app\\ViewModels\\Stay\\Amenity_MappingViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Stay\\Amenity_MappingViewModels.cs",
+              "RelativeToolTip": "Partner_app\\ViewModels\\Stay\\Amenity_MappingViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-16T10:32:44.833Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "Partner_app\\wwwroot\\index.html",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\index.html",
+              "RelativeToolTip": "Partner_app\\wwwroot\\index.html",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAE0AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-03T04:36:04.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "BankDetailsServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\BankDetailsServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\BankDetailsServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\BankDetailsServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\BankDetailsServices.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T12:08:30.971Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ILoginServices.cs.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\ILoginServices.cs.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\ILoginServices.cs.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\ILoginServices.cs.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\ILoginServices.cs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T10:01:47.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Refer.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\css\\Refer.css",
+              "RelativeDocumentMoniker": "Partner_app\\wwwroot\\css\\Refer.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\css\\Refer.css",
+              "RelativeToolTip": "Partner_app\\wwwroot\\css\\Refer.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-03T04:35:09.181Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "StyleSheet.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\css\\StyleSheet.css",
+              "RelativeDocumentMoniker": "Partner_app\\wwwroot\\css\\StyleSheet.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\css\\StyleSheet.css",
+              "RelativeToolTip": "Partner_app\\wwwroot\\css\\StyleSheet.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwHAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-21T09:48:13.305Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "app.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\css\\app.css",
+              "RelativeDocumentMoniker": "Partner_app\\wwwroot\\css\\app.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\wwwroot\\css\\app.css",
+              "RelativeToolTip": "Partner_app\\wwwroot\\css\\app.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-03T04:50:04.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\App.razor",
+              "RelativeDocumentMoniker": "Partner_app\\App.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\App.razor",
+              "RelativeToolTip": "Partner_app\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T08:14:03.51Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Program.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Program.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Program.cs",
+              "RelativeToolTip": "Partner_app\\Program.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAowCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T08:14:05.267Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IAmenityMappingServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\IAmenityMappingServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\StayIn\\IAmenityMappingServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\IAmenityMappingServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\StayIn\\IAmenityMappingServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-16T10:32:53.046Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "IReferalServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\IReferalServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\IReferalServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\IReferalServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\IReferalServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAgAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T08:17:54.235Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "MyComplaints.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T08:02:15.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Basic_Information.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Basic_Information.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Basic_Information.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Basic_Information.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Basic_Information.razor.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAqwBcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T07:02:09.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Business_Type_Selector.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Business_Type_Selector.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Business_Type_Selector.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Business_Type_Selector.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Business_Type_Selector.razor",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACUAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-16T04:17:12.023Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Partner_Documents.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Partner_Documents.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Partner_Documents.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Partner_Documents.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Partner_Documents.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-16T04:17:44.917Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "GetStarted.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\LoginForms\\GetStarted.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\LoginForms\\GetStarted.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\LoginForms\\GetStarted.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\LoginForms\\GetStarted.razor",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAE8AAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T06:54:22.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "GetStarted.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\LoginForms\\GetStarted.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\LoginForms\\GetStarted.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\LoginForms\\GetStarted.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\LoginForms\\GetStarted.razor.cs",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAcwKAAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T07:36:11.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Partner_app.csproj",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Partner_app.csproj",
+              "RelativeDocumentMoniker": "Partner_app\\Partner_app.csproj",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Partner_app.csproj",
+              "RelativeToolTip": "Partner_app\\Partner_app.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-15T05:27:51.463Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "MainLayout.razor.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Layout\\MainLayout.razor.css",
+              "RelativeDocumentMoniker": "Partner_app\\Layout\\MainLayout.razor.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Layout\\MainLayout.razor.css",
+              "RelativeToolTip": "Partner_app\\Layout\\MainLayout.razor.css",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwDgAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-15T06:55:09.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Partner_app\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAM4BAAAAAAAAAAAiwO4BAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T06:58:34.083Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "ReferFriend.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAuwC0AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T05:38:28.811Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ReferFriend.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\StayDashBoard\\ReferFriend.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T04:31:58.954Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "MyComplaints.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\StayDashBoard\\MyComplaints.razor.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAArwDcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T08:02:13.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Basic_Information.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Basic_Information.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Basic_Information.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Basic_Information.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Basic_Information.razor",
+              "ViewState": "AgIAANsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T08:01:51.172Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "JwtHelper.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Utilities\\JwtHelper.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Utilities\\JwtHelper.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Utilities\\JwtHelper.cs",
+              "RelativeToolTip": "Partner_app\\Utilities\\JwtHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T08:14:14.684Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "RaiseComplaints.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\RaiseComplaints.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\StayDashBoard\\RaiseComplaints.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\StayDashBoard\\RaiseComplaints.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\StayDashBoard\\RaiseComplaints.razor",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAAAMUAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T04:32:03.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "BusinessDetails.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAACgAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T08:29:45.731Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "ReferalServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\ReferalServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\ReferalServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\ReferalServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\ReferalServices.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEsAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T08:18:23.245Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Profile_Home.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADoAAAB6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T07:57:48.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Profile_Home.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Profile\\Profile_Home.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T08:42:54.196Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "ReferalViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Common\\ReferalViewModels.cs",
+              "RelativeDocumentMoniker": "Partner_app\\ViewModels\\Common\\ReferalViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Common\\ReferalViewModels.cs",
+              "RelativeToolTip": "Partner_app\\ViewModels\\Common\\ReferalViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAgAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T07:38:05.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "BusinessDetails.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Profile\\BusinessDetails.razor.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAgwI0AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T07:35:09.586Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Manage_ShareTypes.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T11:35:55.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Notifications_Settings.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Notifications_Settings.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Profile\\Notifications_Settings.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Notifications_Settings.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Profile\\Notifications_Settings.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T08:23:41.435Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "BookingMasterServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\BookingMasterServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\StayIn\\BookingMasterServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\BookingMasterServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\StayIn\\BookingMasterServices.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAowFkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T08:18:40.987Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "ComplainServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\ComplainServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\StayIn\\ComplainServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\StayIn\\ComplainServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\StayIn\\ComplainServices.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwC0AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T08:19:55.363Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Manage_ShareTypes.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Profile\\Manage_ShareTypes.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T10:14:20.997Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Notifications.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Notifications.razor.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Notifications.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Notifications.razor.cs",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Notifications.razor.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwB4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T08:08:17.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Notifications.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Notifications.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\Notifications.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\Notifications.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\Notifications.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T08:03:33.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "ImageServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\ImageServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\ImageServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\ImageServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\ImageServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T04:14:41.279Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "LocationDetector.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\LocationDetector.razor",
+              "RelativeDocumentMoniker": "Partner_app\\Pages\\Partner\\LocationDetector.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Pages\\Partner\\LocationDetector.razor",
+              "RelativeToolTip": "Partner_app\\Pages\\Partner\\LocationDetector.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T08:10:24.961Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "IImageServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\IImageServices.cs",
+              "RelativeDocumentMoniker": "Partner_app\\Services\\Common\\IImageServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\Services\\Common\\IImageServices.cs",
+              "RelativeToolTip": "Partner_app\\Services\\Common\\IImageServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T06:54:33.224Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "ShareTypeViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Stay\\ShareTypeViewModels.cs",
+              "RelativeDocumentMoniker": "Partner_app\\ViewModels\\Stay\\ShareTypeViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Stay\\Partner_app\\Partner_app\\ViewModels\\Stay\\ShareTypeViewModels.cs",
+              "RelativeToolTip": "Partner_app\\ViewModels\\Stay\\ShareTypeViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAgAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T11:35:20.941Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

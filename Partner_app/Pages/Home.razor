@@ -1,0 +1,97 @@
+﻿@page "/home"
+
+
+
+
+<div class="text-center logo_dis">
+    @* <img class="brand_logo" src="css/images/lamposelogo.png" /> *@
+    <label class="brand_name">LAMP<span class="brnd_split">OSE</span></label>
+    <div>
+        <span class="sub_brand_title">Partner</span>
+    </div>
+   @*  <div class="link">
+        <div class="root_arrow">
+            <a href="/GetStarted">
+                <i class="fa fa-arrow-right right_arrow"></i>
+            </a>
+        </div>
+    </div> *@
+</div>
+
+
+
+
+
+<style>
+    body{
+        background:black;
+    }
+
+    .brand_logo{
+        width: 300px;
+    }
+
+    .navbar-dark{
+        display:none;
+    }
+
+
+
+    .top-row{
+        display: none !important;
+    }
+
+    /* .px-4{
+        padding:0px;
+    } */
+
+    .right_arrow{
+        font-size: 22px;
+        color: #fff;
+    }
+
+    .footer_nav{
+        display:none !important;
+    }
+
+    .brand_name{
+        font-family: alta;
+        color:#ffde59;
+        font-size:30px;
+        font-size: 75px;
+        animation: myBrandAnim 2s ease 0s 1 normal forwards;
+        line-height:1;
+    }
+
+    .brnd_split{
+        color:#fff;
+    }
+
+
+    .sub_brand_title {
+        color: #fff2bd;
+        font-size: 30px;
+        letter-spacing: 2px;
+        font-family: Raleway;
+        animation: myBrandAnim 2s ease 0s 1 normal forwards;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    @@keyframes myBrandAnim {
+        0% {
+            opacity: 0;
+            transform: translateY(-25px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+
+
+
+</style>

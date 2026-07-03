@@ -1,0 +1,109 @@
+﻿@typeparam TItem
+
+<div class="pagination-container">
+    <div class="d-flex gap-2">
+        <div class="page-size-selector ">
+            <label for="pageSize">Items per page:</label>
+            <select id="pageSize" class="form-select page-size-select" value="@PageSize" @onchange="OnPageSizeSelected">
+                @foreach (var option in pageSizeOptions)
+                {
+                    <option value="@option.Value" selected="@(PageSize == option.Value)">@option.Label</option>
+                }
+            </select>
+        </div>
+
+        <div class="pagination-controls">
+            <button class='fa fa-angle-double-left pagenation_btn' disabled="@IsFirstPage()" @onclick="GoToFirstPage" title="Go to first page"></button>
+            <button class="fa fa-angle-left pagenation_btn" disabled="@IsFirstPage()" @onclick="GoToPreviousPage" title="Go to previous page"></button>
+
+            @if (!IsFirstPage())
+            {
+                <span class="page-number" @onclick="GoToPreviousPage" title="Go to page @PreviousPageNo()">@PreviousPageNo()</span>
+            }
+
+            <span class="page-number current">@CurrentPageNo()</span>
+
+            @if (!IsLastPage())
+            {
+                <span class="page-number" @onclick="GoToNextPage" title="Go to page @NextPageNo()">@NextPageNo()</span>
+            }
+
+            <button class="fa fa-angle-right pagenation_btn" disabled="@IsLastPage()" @onclick="GoToNextPage" title="Go to next page"></button>
+            <button class='fa fa-angle-double-right pagenation_btn' disabled="@IsLastPage()" @onclick="GoToLastPage" title="Go to last page"></button>
+        </div>
+    </div>
+  
+
+    <span class="page-info">
+        @if (PageSize > 0)
+        {
+            <text>@CurrentPageNo() of @TotalPages() Page (Showing @Math.Min(GetEffectivePageSize(), Items.Count - (currentPageIndex * PageSize)) items)</text>
+        }
+        else
+        {
+            <text>Showing all @Items.Count items</text>
+        }
+    </span>
+</div>
+
+<style>
+    .pagination-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .pagination-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .page-size-selector {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .page-size-select {
+        width: auto;
+        min-width: 70px;
+        height: 30px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+    }
+
+    .page-number {
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 3px;
+    }
+
+        .page-number:hover {
+            background-color: #f0f0f0;
+        }
+
+        .page-number.current {
+            background-color: #394e99;
+            color: white;
+            font-weight: bold;
+        }
+
+    .page-info {
+        margin-left: 10px;
+        color: #434344;
+        font-size: 0.9em;
+    }
+
+    .pagenation_btn {
+        background: #fff;
+        color: #000;
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+    }
+</style>

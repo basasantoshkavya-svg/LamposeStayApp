@@ -1,0 +1,477 @@
+﻿@page "/ReferFriend/{PropertyId}"
+
+    <div class="screen">
+
+        <!-- Top Bar -->
+        <div class="top-Rbar">
+        <span class="back-btn"><i class="bi bi-arrow-left" onclick="@Back"></i></span>
+            <h1>Refer a Friend</h1>
+            <span class="placeholder-icon"></span>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero-banner">
+            <div class="hero-icon-wrap">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <p>Share your code & earn rewards for every friend who books!</p>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="body-wrap">
+
+            <!-- Referral Code Card -->
+            <div class="section-card">
+                <p class="section-title">Your referral code</p>
+                <div class="code-box">
+                <span class="code-text" id="refCode">STAY_@USER_ID</span>
+                    <button class="copy-btn">
+                        <i class="bi bi-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Share Options Card -->
+            <div class="section-card">
+                <p class="section-title">Share via</p>
+                <div class="share-grid">
+                    <button class="share-btn whatsapp">
+                        <i class="bi bi-whatsapp"></i> WhatsApp
+                    </button>
+                    <button class="share-btn sms">
+                        <i class="bi bi-chat-dots"></i> SMS
+                    </button>
+                    <button class="share-btn link">
+                        <i class="bi bi-link-45deg"></i> Copy link
+                    </button>
+                    <button class="share-btn more">
+                        <i class="bi bi-three-dots"></i> More
+                    </button>
+                </div>
+                <div class="or-divider mt-3"><span>or send an invite message</span></div>
+                <button class="send-btn mt-2">
+                    <i class="bi bi-send"></i> Send invite
+                </button>
+            </div>
+
+            <!-- Rewards Card -->
+            <div class="section-card">
+                <p class="section-title">Your rewards</p>
+                <div class="reward-grid">
+                    <div class="reward-tile">
+                        <i class="bi bi-coin"></i>
+                        <div class="val">₹200</div>
+                        <div class="desc">per referral</div>
+                    </div>
+                    <div class="reward-tile">
+                        <i class="bi bi-gift"></i>
+                        <div class="val">₹600</div>
+                        <div class="desc">earned so far</div>
+                    </div>
+                </div>
+                <div class="progress-header">
+                    <span>3 of 5 friends joined</span>
+                    <span>2 more for bonus!</span>
+                </div>
+                <div class="prog-track">
+                    <div class="prog-fill"></div>
+                </div>
+            </div>
+
+            <!-- How it Works Card -->
+            <div class="section-card">
+                <p class="section-title">How it works</p>
+                <div class="steps-list">
+                    <div class="step-row">
+                        <div class="step-num">1</div>
+                        <div class="step-info">
+                            <div class="step-title">Share your code</div>
+                            <div class="step-sub">Send your referral code to friends</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-num">2</div>
+                        <div class="step-info">
+                            <div class="step-title">Friend signs up</div>
+                            <div class="step-sub">They register using your code</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-num">3</div>
+                        <div class="step-info">
+                            <div class="step-title">Both earn rewards</div>
+                            <div class="step-sub">You get ₹200, they get ₹100 off first booking</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms -->
+            <p class="terms-text">Terms & conditions apply. Reward credited after friend's first confirmed booking.</p>
+
+        </div>
+
+       
+
+    </div>
+    
+    <style>
+ 
+
+    .screen {
+        width: 100%;
+        max-width:100%;
+        margin: 0 auto;
+
+        /* width: 390px; */
+        min-height: 100vh;
+        background: #f0f7ea;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Header */
+    .top-Rbar {
+        background: #5a9e2f;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    /* Top bar */
+    .top-Rbar {
+        height: 57px;
+        background: #5a9e2f;
+        /*    border-bottom: 1px solid #eeeeee;*/
+        z-index: 3;
+    }
+
+    .top-Rbar .back-btn {
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    .top-Rbar h1 {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
+        flex: 1;
+        text-align: center;
+    }
+
+    .top-Rbar .placeholder-icon {
+        width: 20px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+        background: #5a9e2f;
+        padding: 0 20px 28px;
+        text-align: center;
+    }
+
+    .hero-icon-wrap {
+        width: 72px;
+        height: 72px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+        border: 2px solid rgba(255,255,255,0.4);
+    }
+
+        .hero-icon-wrap i {
+            font-size: 32px;
+            color: #fff;
+        }
+
+    .hero-banner p {
+        color: rgba(255,255,255,0.9);
+        font-size: 13px;
+        margin: 0;
+    }
+
+    /* Body */
+    .body-wrap {
+        padding: 20px 16px 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .section-card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #d4ebc0;
+        padding: 18px;
+    }
+
+    .section-title {
+        font-size: 11px;
+        font-weight: 600;
+        color: #5a9e2f;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 12px;
+    }
+
+    /* Referral Code */
+    .code-box {
+        background: #f0f7ea;
+        border: 1.5px dashed #5a9e2f;
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .code-text {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: #3a6e1a;
+    }
+
+    .copy-btn {
+        background: #5a9e2f;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .copy-btn:hover {
+            background: #4a8a22;
+        }
+
+        .copy-btn i {
+            font-size: 15px;
+        }
+
+    /* Share buttons */
+    .share-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .share-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #d4ebc0;
+        border-radius: 10px;
+        padding: 11px 14px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        color: #2c2c2a;
+        transition: background 0.15s;
+    }
+
+        .share-btn:hover {
+            background: #f0f7ea;
+        }
+
+        .share-btn i {
+            font-size: 18px;
+        }
+
+        .share-btn.whatsapp i {
+            color: #25D366;
+        }
+
+        .share-btn.sms i {
+            color: #5a9e2f;
+        }
+
+        .share-btn.link i {
+            color: #5a9e2f;
+        }
+
+        .share-btn.more i {
+            color: #888;
+        }
+
+    .or-divider {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0;
+    }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            border-top: 1px solid #d4ebc0;
+        }
+
+        .or-divider span {
+            font-size: 12px;
+            color: #888;
+        }
+
+    .send-btn {
+        width: 100%;
+        background: #5a9e2f;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 13px;
+        font-size: 15px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .send-btn:hover {
+            background: #4a8a22;
+        }
+
+        .send-btn i {
+            font-size: 18px;
+        }
+
+    /* Rewards */
+    .reward-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .reward-tile {
+        background: #f0f7ea;
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+    }
+
+        .reward-tile i {
+            font-size: 24px;
+            color: #5a9e2f;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .reward-tile .val {
+            font-size: 17px;
+            font-weight: 700;
+            color: #3a6e1a;
+        }
+
+        .reward-tile .desc {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #555;
+        margin-bottom: 6px;
+    }
+
+        .progress-header span:last-child {
+            font-weight: 600;
+            color: #5a9e2f;
+        }
+
+    .prog-track {
+        height: 8px;
+        background: #d4ebc0;
+        border-radius: 99px;
+        overflow: hidden;
+    }
+
+    .prog-fill {
+        height: 100%;
+        width: 60%;
+        background: #5a9e2f;
+        border-radius: 99px;
+    }
+
+    /* Steps */
+    .steps-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .step-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .step-num {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        background: #5a9e2f;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .step-info .step-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2c2c2a;
+        margin-bottom: 2px;
+    }
+
+    .step-info .step-sub {
+        font-size: 12px;
+        color: #777;
+    }
+
+    /* Terms */
+    .terms-text {
+        text-align: center;
+        font-size: 11px;
+        color: #999;
+        padding: 0 10px;
+    }
+
+    .footer_nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: #ffffff;
+        padding: 7px 7PX 10px 7px;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        height: 51px;
+        z-index: 1000;
+    }
+
+    </style>
+ 

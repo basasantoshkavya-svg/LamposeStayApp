@@ -1,0 +1,80 @@
+﻿@page "/Notifications/{PropertyId}"
+
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom head page_header">
+    <button class="btn btn-link p-0 text-white" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Notifications</h5>
+</div>
+
+
+
+<div class="page_content">
+
+    <!-- Notification Item -->
+    <div class="notify-card danger-new">
+        <div class="notify-icon">
+            <i class="bi bi-receipt"></i>
+        </div>
+        <div class="notify-content">
+            <div class="d-flex justify-content-between">
+                <strong>New Food Order</strong>
+                <span class="badge new">New</span>
+            </div>
+            <p>
+                Amit Sharma placed an order for 2 items worth ₹350. Please confirm.
+            </p>
+            <small>2 mins ago</small>
+        </div>
+    </div>
+
+
+
+    <div class="notify-card danger-new">
+        <div class="notify-icon">
+            <i class="bi bi-bag-check"></i>
+        </div>
+        <div class="notify-content">
+            <div class="d-flex justify-content-between">
+                <strong>Order Ready for Pickup</strong>
+                <span class="badge new">New</span>
+            </div>
+            <p>Order #FO123 is ready. Customer is waiting.</p>
+            <small>15 mins ago</small>
+        </div>
+    </div>
+
+
+    <p class="text-muted small">Earlier</p>
+
+    <div class="notify-card notif-success">
+        <div class="notify-icon">
+            <i class="bi bi-currency-rupee"></i>
+        </div>
+        <div class="notify-content">
+            <strong>Payment Received</strong>
+            <p>
+                Payment of ₹450 received for order #FO456. Amount credited to your
+                account.
+            </p>
+            <small>1 hour ago</small>
+        </div>
+    </div>
+
+
+
+    <div class="notify-card notif-warning">
+        <div class="notify-icon">
+            <i class="bi bi-x-circle"></i>
+        </div>
+        <div class="notify-content">
+            <strong>Order Cancelled</strong>
+            <p>Customer cancelled order #FO789. Refund has been processed.</p>
+            <small>2 hours ago</small>
+        </div>
+    </div>
+
+</div>

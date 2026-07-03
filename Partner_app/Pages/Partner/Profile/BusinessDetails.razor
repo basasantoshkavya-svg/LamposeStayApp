@@ -1,0 +1,506 @@
+﻿@page "/BusinessDetails"
+
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick='() => EnableEdit("BackToProfile")'>
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Business Details</h5>
+</div>
+
+
+
+<div class="page_content">
+    <!-- PROFILE INFORMATION -->
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0">Basic Information</h6>
+            </div>
+
+            @if (!isUserEdit)
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("user")'>Edit</button>
+            }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="HandleSumbit">Save</button>
+            }
+
+
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Full Name</label>
+            <input class="form-control soft-input" @bind="@UserVM.UserName" disabled="@(!isUserEdit)" />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Email Address</label>
+            <input class="form-control soft-input" @bind="@UserVM.Email" disabled="@(!isUserEdit)" />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Phone Number</label>
+            <input class="form-control soft-input" @bind="@UserVM.PhoneNumber" disabled="@(!isUserEdit)" />
+        </div>
+
+        @*   <div class="form-group profile-info">
+            <label>Alternate Phone</label>
+            <input class="form-control soft-input" value="+91 98765 43211" disabled />
+        </div> *@
+    </div>
+
+    <!--Location Details -->
+
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0">Location Details</h6>
+            </div>
+
+           @*  @if (!isLocationEdit)
+            { *@
+                @* <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("location")'>Edit</button> *@
+                <button type="button" class="btn btn-sm edit-btn" data-bs-toggle="offcanvas"
+                        data-bs-target="#demo">
+                    Edit
+                </button>
+           @*  }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="SaveRestaurant">Save</button>
+            } *@
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Address</label>
+            <input class="form-control soft-input" @bind="@PropertyMasterVM.ADDRESS" disabled="@(!isLocationEdit)" />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>City </label>
+            <input class="form-control soft-input" @bind="@PropertyMasterVM.CITY" disabled="@(!isLocationEdit)" />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label> State </label>
+            <input class="form-control soft-input" @bind="@PropertyMasterVM.STATE" disabled="@(!isLocationEdit)" />
+        </div>
+
+        <div class="form-group profile-info">
+            <label>Pin Code </label>
+            <input class="form-control soft-input" @bind="@PropertyMasterVM.PINCODE" disabled="@(!isLocationEdit)" />
+        </div>
+    </div>
+
+    <!-- Contact Information -->
+    @* <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0">Contact Details</h6>
+            </div>
+
+            <button class="btn btn-sm edit-btn">
+                <i class="fa-solid fa-pen"></i> Edit
+            </button>
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Primary Number</label>
+            <input class="form-control soft-input" value="+91 98765 43210" disabled />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Alternate Phone </label>
+            <input class="form-control soft-input" value="+91 98765 43211" disabled />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label> Email Address </label>
+            <input class="form-control soft-input" value="contact@hostelkitchen.com" disabled />
+        </div>
+    </div> *@
+
+
+    <!-- Legal Documents-->
+
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0"> Legal Documents</h6>
+            </div>
+            @if (!isRestaurantEdit)
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("restaurant")'>Edit</button>
+            }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="SaveRestaurant">Save</button>
+            }
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Registration Number</label>
+            <input class="form-control soft-input" @bind="@PropertyMasterVM.RegistrationNo" disabled="@(!isRestaurantEdit)" />
+        </div>
+        <div class="form-group mb-2 profile-info">
+            <label>GST Number</label>
+            <input class="form-control soft-input" @bind="@PropertyMasterVM.GST_NUMBER" disabled="@(!isRestaurantEdit)" />
+        </div>
+        <div class="form-group mb-2 profile-info">
+            <label> PAN Card </label>
+            <input class="form-control soft-input" @bind="@PropertyMasterVM.PAN" disabled="@(!isRestaurantEdit)" />
+        </div>
+
+
+    </div>
+
+
+
+    <!--Bank Details-->
+
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0">Bank Details</h6>
+            </div>
+            @if (!isBankEdit)
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("bank")'>Edit</button>
+            }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="SaveBankDetails">Save</button>
+            }
+        </div>
+        <div class="form-group profile-info">
+            <label>Bank Holder Name</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.ACCOUNT_HOLDER_NAME" disabled="@(!isBankEdit)" />
+        </div>
+        <div class="form-group profile-info">
+            <label>Bank Name</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.BANK_NAME" disabled="@(!isBankEdit)" />
+        </div>
+        <div class="form-group profile-info">
+            <label>Bank Account Number</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.ACCOUNT_NUMBER" disabled="@(!isBankEdit)" />
+        </div>
+        <div class="form-group profile-info">
+            <label>Conform Bank Account Number</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.ACCOUNT_NUMBER" disabled="@(!isBankEdit)" />
+        </div>
+        <div class="form-group profile-info">
+            <label>IFSC Code</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.IFSC_CODE" disabled="@(!isBankEdit)" />
+        </div>
+    </div>
+
+    <div class="card soft-card">
+        <button class="location-btn mt-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#profile">
+            Add Images &nbsp; <i class="bi bi-arrow-right"></i>
+        </button>
+    </div>
+
+
+    <!--Timings-->
+    @*   <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0"> Operational Hours</h6>
+            </div>
+
+            @if (!isTimingEdit)
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("timing")'>Edit</button>
+            }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="SaveRestaurant">Save</button>
+            }
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <div class="form-group mb-2 profile-info">
+                    <label>Open Time</label>
+                    <input type=-"time" class="form-control soft-input" @bind="@PropertyMasterVM.OPENING_TIME" disabled="@(!isTimingEdit)" />
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="form-group mb-2 profile-info">
+                    <label>Closing Time</label>
+                    <input type=-"time" class="form-control soft-input" @bind="@PropertyMasterVM.CLOSING_TIME" disabled="@(!isTimingEdit)" />
+                </div>
+            </div>
+
+        </div>
+
+
+    </div> *@
+
+
+
+</div>
+<div class="offcanvas offcanvas-bottom location-bottom-canvas" id="profile">
+    <div class="offcanvas-header">
+        <h1 class="offcanvas-title">Add Photos</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <section class="upload-section">
+            <div class="upload-card">
+                <h2>Upload Your Photos</h2>
+                <p class="text-muted">Click the button below to select files</p>
+
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">
+                        <i class="bi bi-upload"></i>
+                        Select Photos
+                    </button>
+                    <InputFile OnChange="OnMultipleImagesSelected" multiple accept="image/*" />
+                </div>
+
+                <p class="upload-meta">
+                    Supports JPG, PNG,
+                    &nbsp;·&nbsp; Max 10 MB each
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Label -->
+        <div class="section-label my-3">
+            <span>Uploaded Photos</span>
+        </div>
+        <!-- Image Grid -->
+        <section class="gallery-section">
+
+            @*     <div class="gallery-grid">
+
+                @for (int i = 0; i < PreviewImages.Count; i++)
+                {
+                    <div class="img-card position-relative">
+
+                        <img src="@PreviewImages[i]" />
+
+                        <div class="overlay">
+                            <span class="overlay-label">Image @(i + 1)</span>
+                        </div>
+
+                        <i class="bi bi-trash remove-img-btn"
+                           @onclick="() => RemoveImage(i)"></i>
+
+                    </div>
+                }
+
+                @for (int i = PreviewImages.Count; i < MaxImages; i++)
+                {
+                    <div class="img-placeholder">
+                        <i class="bi bi-upload"></i>
+                        <span>Empty slot</span>
+                    </div>
+                }
+
+            </div> *@
+
+            <div class="gallery-grid">
+
+                @for (int i = 0; i < ImageList.Count; i++)
+                {
+                    var img = ImageList[i];
+
+                    <div class="img-card position-relative">
+
+                        <img src="@img.IMAGE_URL" />
+
+                        <div class="overlay">
+                            <span class="overlay-label">Image @(i + 1)</span>
+                        </div>
+
+                        <i class="bi bi-trash remove-img-btn"
+                           @onclick="() => RemoveImage(img)">
+                        </i>
+
+                    </div>
+                }
+
+                @for (int i = ImageList.Count; i < MaxImages; i++)
+                {
+                    <div class="img-placeholder">
+                        <i class="bi bi-upload"></i>
+                        <span>Empty slot</span>
+                    </div>
+                }
+
+            </div>
+
+            @*  <div class="gallery-grid">
+
+                <!-- Uploaded Images (with real placeholder images for demo) -->
+                <div class="img-card">
+                    <img src="https://picsum.photos/seed/ph1/400/400" alt="Photo 1" />
+                    <div class="overlay"><span class="overlay-label">photo-001.jpg</span></div>
+                </div>
+
+                <div class="img-card">
+                    <img src="https://picsum.photos/seed/ph2/400/400" alt="Photo 2" />
+                    <div class="overlay"><span class="overlay-label">photo-002.jpg</span></div>
+                </div>
+
+                <div class="img-card">
+                    <img src="https://picsum.photos/seed/ph3/400/400" alt="Photo 3" />
+                    <div class="overlay"><span class="overlay-label">photo-003.jpg</span></div>
+                </div>
+
+                <div class="img-card">
+                    <img src="https://picsum.photos/seed/ph4/400/400" alt="Photo 4" />
+                    <div class="overlay"><span class="overlay-label">photo-004.jpg</span></div>
+                </div>
+
+                <div class="img-card">
+                    <img src="https://picsum.photos/seed/ph5/400/400" alt="Photo 5" />
+                    <div class="overlay"><span class="overlay-label">photo-005.jpg</span></div>
+                </div>
+
+                <div class="img-card">
+                    <img src="https://picsum.photos/seed/ph6/400/400" alt="Photo 6" />
+                    <div class="overlay"><span class="overlay-label">photo-006.jpg</span></div>
+                </div>
+
+                <!-- Empty Placeholder Slots -->
+                <div class="img-placeholder">
+                    <i class="bi bi-upload"></i>
+                    <span>Empty slot</span>
+                </div>
+
+                <div class="img-placeholder">
+                    <i class="bi bi-upload"></i>
+                    <span>Empty slot</span>
+                </div>
+
+                <div class="img-placeholder">
+                    <i class="bi bi-upload"></i>
+                    <span>Empty slot</span>
+                </div>
+
+            </div> *@
+        </section>
+
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-bottom location-bottom-canvas" id="demo">
+    <div class="offcanvas-header">
+        <h1 class="offcanvas-title">Add Location</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="card location-card">
+            <h6>Address Details</h6>
+            <p class="text-muted small">
+                Provide accurate details to ensure timely delivery of food to your
+                customers
+            </p>
+            <button class="btn btn-outline-primary w-100" @onclick="CallLocation">
+                📍 Use Current Location
+            </button>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label>Building Name *</label>
+                    <input class="form-control" @bind="PropertyMasterVM.ADDRESS_LINE1" />
+                </div>
+
+                @*  <div class="col-5">
+                    <label>Area</label>
+                    <input class="form-control" @bind="PropertyMasterVM.ADDRESS_LINE2" />
+                </div> *@
+
+                @*  <div class="col-12">
+                    <label>Building/Mall/Complex Name *</label>
+                    <input class="form-control" />
+                </div> *@
+                <div class="col-12">
+                    <label>State *</label>
+                    <input id="stateSearch"
+                           class="form-control"
+                           placeholder="Search State..."
+                           @bind="PropertyMasterVM.STATE" />
+                </div>
+                <div class="col-12">
+                    <label>City *</label>
+                    <input id="citySearch"
+                           class="form-control"
+                           placeholder="Search City..."
+                           @bind="PropertyMasterVM.CITY" />
+                </div>
+                <div class="col-12">
+                    <label>Pincode *</label>
+                    <input class="form-control" @bind="PropertyMasterVM.PINCODE" />
+                </div>
+                @*   <div class="col-12">
+                    <label>Latitude </label>
+                    <input class="form-control" @bind="PropertyMasterVM.LATITUDE" />
+                </div>
+                <div class="col-12">
+                    <label>Longititude </label>
+                    <input class="form-control" @bind="PropertyMasterVM.LONGITUDE" />
+                </div> *@
+                <div class="col-12">
+                    <label>Complete Address</label>
+                    <textarea class="form-control" rows="3" @bind="PropertyMasterVM.ADDRESS"></textarea>
+                </div>
+            </div>
+
+            <!-- MAP PREVIEW -->
+            @*  <div class="map-box mt-3">
+                <iframe src="https://maps.google.com/maps?q=Visakhapatnam&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"> </iframe>
+                <button class="btn edit-map-btn">Edit Map Location</button>
+            </div> *@
+            <div class="map-box mt-3">
+                <div id="map" style="height:250px; width:100%; border-radius:12px;"></div>
+
+                @*   <button class="btn edit-map-btn" @onclick="OpenMap">
+                    Edit Map Location
+                </button> *@
+            </div>
+
+            <button class="btn btn-outline-primary w-100" data-bs-dismiss="offcanvas" @onclick="SaveRestaurant">
+                Submit
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+
+    .pac-container {
+        z-index: 9999 !important;
+    }
+</style>

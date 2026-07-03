@@ -1,0 +1,198 @@
+﻿@typeparam TItem
+
+<div class="dropdown-container">
+    <div class="dropdown-header" @onclick="ToggleDropdown">
+        <span>@GetSelectedItemsLabel()</span>
+        <span class="arrow">
+            @if (IsDropdownOpen)
+            {
+                <i class="fa fa-angle-up"></i>
+            }
+            else
+            {
+                <i class="fa fa-angle-down"></i>
+            }
+
+        </span>
+    </div>
+
+    @if (IsDropdownOpen)
+    {
+        <div class="dropdown-list">
+            @if (Items.Any(item => item != null && !string.IsNullOrEmpty(ItemLabelSelector?.Invoke(item))))
+            {
+                <div class="search-container">
+                    <input type="text" class="search-box" @bind-value="SearchText" @bind-value:event="oninput" placeholder="Search items..." />
+                    @if (!string.IsNullOrWhiteSpace(SearchText))
+                    {
+                        <button class="clear-search" @onclick="ClearSearch">x</button>
+                    }
+                </div>
+            }
+
+            @if (!FilteredItems.Any())
+            {
+                <div class="no-data-message">Data not found</div>
+            }
+            else
+            {
+                @foreach (var item in FilteredItems)
+                {
+                    <div class="dropdown-item">
+                        <input type="checkbox"
+                               id="@GetItemId(item)"
+                               checked="@SelectedItems.Contains(item)"
+                               @onchange="() => ToggleSelection(item)" />
+                        <label for="@GetItemId(item)">@ItemLabelSelector(item)</label>
+                    </div>
+                }
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public List<TItem> Items { get; set; } = new();
+    [Parameter] public Func<TItem, string> ItemLabelSelector { get; set; }
+    [Parameter] public EventCallback<List<TItem>> SelectedItemsChanged { get; set; }
+    [Parameter] public List<TItem> SelectedItems { get; set; } = new();
+    [Parameter] public bool ShowNumbers { get; set; } = false;
+    private string SearchText { get; set; } = string.Empty;
+
+    private bool IsDropdownOpen { get; set; } = false;
+
+    // Filtered items based on the search text and excluding null labels
+    private IEnumerable<TItem> FilteredItems =>
+        Items.Where(item => item != null &&
+                            !string.IsNullOrEmpty(ItemLabelSelector?.Invoke(item)) &&
+                            (string.IsNullOrWhiteSpace(SearchText) ||
+                             ItemLabelSelector(item).Contains(SearchText, StringComparison.OrdinalIgnoreCase)));
+
+    private void ToggleDropdown()
+    {
+        IsDropdownOpen = !IsDropdownOpen;
+    }
+
+    private void ToggleSelection(TItem item)
+    {
+        if (SelectedItems.Contains(item))
+        {
+            SelectedItems.Remove(item);
+        }
+        else
+        {
+            SelectedItems.Add(item);
+        }
+
+        SelectedItemsChanged.InvokeAsync(SelectedItems);
+    }
+
+    private void ClearSearch()
+    {
+        SearchText = string.Empty;
+    }
+
+    private string GetSelectedItemsLabel()
+    {
+        if (SelectedItems.Count == 0)
+            return "--Select--";
+
+        if (ShowNumbers)
+        {
+            return string.Join(", ",
+                SelectedItems.Where(item => item != null && !string.IsNullOrEmpty(ItemLabelSelector?.Invoke(item)))
+                           .Select((item, index) => $"{index + 1}.{ItemLabelSelector(item)}"));
+        }
+        else
+        {
+            return string.Join(", ",
+                SelectedItems.Where(item => item != null && !string.IsNullOrEmpty(ItemLabelSelector?.Invoke(item)))
+                           .Select(item => ItemLabelSelector(item)));
+        }
+    }
+
+    private string GetItemId(TItem item)
+    {
+        string label = ItemLabelSelector(item);
+        return $"checkbox-{label.Replace(" ", "-")}";
+    }
+}
+
+<style>
+    .dropdown-container {
+        position: relative;
+        /* width: 250px; */
+    }
+
+    .dropdown-header {
+        border: 1px solid #ccc;
+        padding: 4px 6px;
+        border-radius: 3px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .dropdown-list {
+        border: 1px solid #ccc;
+        max-height: 200px;
+        overflow-y: auto;
+        position: absolute;
+        background: white;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    .search-container {
+        position: relative;
+        padding: 8px;
+    }
+
+    .search-box {
+        width: 100%;
+        padding: 6px 30px 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .clear-search {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #888;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .dropdown-item {
+        padding: 8px;
+        display: flex;
+        align-items: center;
+    }
+
+        .dropdown-item input {
+            margin-right: 8px;
+        }
+
+    .dropdown-header span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+        flex: 1;
+        margin-right: 8px;
+    }
+
+    .no-data-message {
+        padding: 12px;
+        text-align: center;
+        color: #888;
+        font-style: italic;
+    }
+</style>

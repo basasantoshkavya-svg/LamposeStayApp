@@ -1,0 +1,205 @@
+﻿@typeparam TItem
+
+<div class="ss-combobox-container">
+    <div class="ss-combobox-wrapper">
+        <input type="text"
+               class="form-control @(IsDropdownOpen ? "active" : "")"
+               value="@SearchText"
+               @oninput="OnInput"
+               @onfocus="ShowDropdown"
+               @onblur="OnBlur"
+               placeholder="@Placeholder" />
+        @if (!string.IsNullOrEmpty(SearchText))
+        {
+            <button type="button"
+                    class="ss-combobox-clear"
+                    @onclick="ClearSelection"
+                    @onclick:stopPropagation="true"
+            @onmousedown:preventDefault>
+                ×
+            </button>
+        }
+    </div>
+
+    @if (IsDropdownOpen)
+    {
+        <div class="ss-combobox-dropdown">
+            @{
+                var filtered = Enumerable.Empty<TItem>();
+                if (Items != null)
+                {
+                     filtered = GetFilteredItems().ToList();
+                }
+            }
+
+            @if (SearchText.Length < MinSearchLength && MinSearchLength != 0)
+            {
+                @if (MinSearchLength > 0)
+                {
+                    <div class="ss-combobox-message">Enter @MinSearchLength or more characters...</div>
+                }
+            }
+            else if (!filtered.Any())
+            {
+                <div class="ss-combobox-message">No matches found</div>
+            }
+            else
+            {
+                @foreach (var item in filtered)
+                {
+                    <div class="ss-combobox-item @(IsSelected(item) ? "selected" : "")"
+                         @onclick="() => SelectItem(item)">
+                        @ItemLabelSelector(item)
+                    </div>
+                }
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public List<TItem> Items { get; set; } = new();
+    [Parameter] public Func<TItem, string> ItemLabelSelector { get; set; }
+    [Parameter] public EventCallback<TItem> OnItemSelected { get; set; }
+    [Parameter] public string Placeholder { get; set; } = "Type to search...";
+    [Parameter] public TItem Value { get; set; }
+    [Parameter] public EventCallback<TItem> ValueChanged { get; set; }
+    [Parameter] public int? MinSearchLength { get; set; } = 3;
+    [Parameter] public EventCallback OnClearSelection { get; set; }
+
+    private string SearchText { get; set; } = string.Empty;
+    private bool IsDropdownOpen { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Value != null && string.IsNullOrEmpty(SearchText))
+        {
+            SearchText = ItemLabelSelector(Value);
+        }
+    }
+
+    private async Task ClearSelection()
+    {
+        SearchText = string.Empty;
+        await ValueChanged.InvokeAsync(default);
+        await OnItemSelected.InvokeAsync(default);
+        await OnClearSelection.InvokeAsync();
+        StateHasChanged();
+    }
+
+    private IEnumerable<TItem> GetFilteredItems()
+    {
+
+        if (MinSearchLength == 0 && SearchText.Length == 0)
+        {
+            return Items;  //.Take(10);
+        }
+        if (string.IsNullOrWhiteSpace(SearchText) || SearchText.Length < MinSearchLength)
+            return Enumerable.Empty<TItem>();
+
+        return Items.Where(item =>
+            ItemLabelSelector(item)?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true);
+        //.Take(10);
+    }
+
+    private async Task OnInput(ChangeEventArgs e)
+    {
+        SearchText = e.Value?.ToString() ?? string.Empty;
+        IsDropdownOpen = true;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void ShowDropdown() => IsDropdownOpen = true;
+
+    private bool IsSelected(TItem item) =>
+        Value != null && ItemLabelSelector(Value).Equals(ItemLabelSelector(item));
+
+    private async Task SelectItem(TItem item)
+    {
+        SearchText = ItemLabelSelector(item);
+        IsDropdownOpen = false;
+        await OnItemSelected.InvokeAsync(item);
+        await ValueChanged.InvokeAsync(item);
+    }
+
+    private async Task OnBlur()
+    {
+        await Task.Delay(200);
+        IsDropdownOpen = false;
+        StateHasChanged();
+    }
+}
+
+<style>
+    .ss-combobox-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .ss-combobox-wrapper {
+        position: relative;
+    }
+
+    .ss-combobox-input {
+        width: 100%;
+        padding: 8px 30px 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .ss-combobox-clear {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        font-size: 18px;
+        color: #666;
+        cursor: pointer;
+        padding: 0;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+        .ss-combobox-clear:hover {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+    .ss-combobox-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-top: 4px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .ss-combobox-item {
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+        .ss-combobox-item:hover,
+        .ss-combobox-item.selected {
+            background-color: #f0f7ff;
+        }
+
+    .ss-combobox-message {
+        padding: 8px 12px;
+        color: #666;
+        font-style: italic;
+    }
+</style>

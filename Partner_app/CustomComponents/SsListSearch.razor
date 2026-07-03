@@ -1,0 +1,19 @@
+@using Microsoft.AspNetCore.Components
+
+<input type="search"
+       class="form-control mr-0 mb-0"
+       style="width:70%;"
+       placeholder="@Placeholder"
+       value="@Value"
+       @oninput="OnInput" />
+
+@code {
+    [Parameter] public string Value { get; set; }
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public string Placeholder { get; set; } = "List Search......";
+
+    private async Task OnInput(ChangeEventArgs e)
+    {
+        await ValueChanged.InvokeAsync(e.Value?.ToString() ?? "");
+    }
+}

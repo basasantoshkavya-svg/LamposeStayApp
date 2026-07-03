@@ -1,0 +1,540 @@
+﻿@page "/ManageBooking/{PropertyId}"
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom head page_header">
+    <button class="btn btn-link p-0 text-white" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Manage Booking</h5>
+</div>
+
+
+<div class="page_content">
+    <div class="search-pos-1 ">
+        <div class="search_input mt-3">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text ser-input-text" id="basic-addon1"><i class="bi bi-search"></i></span>
+                </div>
+                @* <input type="text" class="form-control serach-input-form" placeholder="Search items...." aria-label="Username" aria-describedby="basic-addon1"> *@
+                <input type="text"
+                       class="form-control serach-input-form"
+                       placeholder="Search items...."
+                       @bind="SearchText"
+                       @bind:event="oninput" />
+            </div>
+        </div>
+
+
+        @* <label class="fw-bold my-3">Bookings : &nbsp; <span class="small text-muted fw-normal"> @ManageBook.Count Total Bookings</span></label> *@
+        <div class="filters d-flex mb-0 ">
+            <ul class="  notif-tabs bg-white px-2 pt-0" id="notifTabs" role="tablist">
+                @foreach (var item in BookingStatus.Where(x => x.MfId != 18 && x.MfId != 23))
+                {
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link @(SelectedStatusId == item.MfId ? "active" : "")"
+                                @onclick="@(() => LoadList(item.MfId))">
+
+                            @item.ParameterValue (@item.BookingCount)
+
+                        </button>
+                    </li>
+                }
+
+
+                @* {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link @(SelectedStatusId == item.MfId ? "chip chip-active" : "chip")"
+                           @onclick="@(() => LoadList(item.MfId))" >
+                    @item.ParameterValue (8)
+                </button>
+            </li>
+        } *@
+                @* 
+        <li class="nav-item" role="presentation">
+                <button class="nav-link" id="confirmed-tab" data-bs-toggle="tab" data-bs-target="#tab-confirmed" type="button" role="tab" aria-selected="false" tabindex="-1">
+                    Confirmed (4)
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="past-tab" data-bs-toggle="tab" data-bs-target="#tab-past" type="button" role="tab" aria-selected="false" tabindex="-1">
+                    Past (4)
+                </button>
+            </li> *@
+            </ul>
+        </div>
+    </div>
+    <div class="tab-content p-2 pb-5">
+        <div class="tab-pane fade active show" id="tab-all" role="tabpanel" aria-labelledby="all-tab">
+            @foreach (var item in ManageBook)
+            {@* @(item.BOOKING_STATUS == 20 ? "clickable-card" : "")"@onclick="() => OpenPopupIfAllowed(item) *@
+                <div class="card stay-booking-card " @onclick="() => { if (item.BOOKING_STATUS == 20 || item.BOOKING_STATUS == 21) BOOKING_MASTER_BYID(0,item.BOOKING_ID); }">
+                    <div class="card-body">
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h6 class="mb-1 fw-semibold">@item.FULLNAME</h6>
+                                @* <span class="badge bg-danger rounded-2">@item.BOOKING_STATUS </span> *@
+                                @if (item.BOOKING_STATUS == 18)
+                                {
+                                    <div class="timer-box">
+                                        <i class="bi bi-clock"></i>
+                                        <span>05:00</span>
+                                    </div>
+                                }
+
+
+                            </div>
+
+                            <div class="hostal-details">
+
+                                @if (item.BOOKING_STATUS == 21 || item.BOOKING_STATUS == 22)
+                                {
+
+                                    <label class="text-muted small w-100">@item.UserNumber</label>
+                                }
+                                else
+                                {
+                                    <label class="text-muted small w-100">
+                                        @("XXXXXX" + item.UserNumber?.Substring(item.UserNumber.Length - 4))
+                                    </label>
+                                }
+                                <label class="text-muted small">@item.ROOM_TYPE_ID Share </label>
+                                <div class="d-flex justify-content-between align-content-center">
+                                    <div class="d-flex gap-3 align-items-center">
+                                        @if (item.DURATION_DAYS > 0)
+                                        {
+                                            <label class="text-muted small">Short Stay</label>
+                                            @if (@item.DURATION_DAYS == 1)
+                                            {
+                                                <span class="days">@item.DURATION_DAYS day</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="days">@item.DURATION_DAYS days</span>
+                                            }
+
+                                        }
+                                        else if (item.DURATION_MONTHS > 0)
+                                        {
+                                            <label class="text-muted small">Long Stay</label>
+                                            <span class="days">@item.DURATION_MONTHS months</span>
+                                        }
+
+                                    </div>
+                                    <span class=""> ₹@item.PRICE_CONFIRMATION/-</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-content-center">
+                                    <label class="text-muted small">@(item.IS_MESS == 0 ? "WithOut Mess" : "With Mess")</label>
+
+                                    <div class="d-flex gap-2  ">
+                                        @if (item.BOOKING_STATUS == 18)
+                                        {
+                                            <button class="btn btn-success btn-sm px-3" @onclick="@(() => HandleSumbit(19, item.BOOKING_ID))">Accept</button>
+                                            <button class="btn btn-outline-danger btn-sm px-3" @onclick="@(() => HandleSumbit(23, item.BOOKING_ID))">Deny</button>
+                                        }
+                                        else if (item.BOOKING_STATUS == 21)
+                                        {
+                                           @*  <button class="btn btn-success btn-sm px-3" @onclick="@(() => OpenCheckout(item.BOOKING_ID))">Left</button> *@
+                                            <button class="btn btn-success btn-sm px-3"
+                                                    @onclick="@(() => OpenCheckout(item.BOOKING_ID))"
+                                                    @onclick:stopPropagation="true">
+                                                Left
+                                            </button>
+                                        }
+
+                                    </div>
+                                </div>
+                                @if (item.BOOKING_STATUS == 23)
+                                {
+                                    <label class="text-muted small">Resion </label>
+                                    <span>@bookvm.canclebookingId</span>
+
+                                }
+                                @* <label class="text-muted small w-100"> 5 nights · Check-in 11/15/2025</label> *@
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            }
+
+
+        </div>
+
+
+
+
+    </div>
+
+</div>
+
+
+@if (showModal == true)
+{
+    <div class="modal ">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Booking Request Details</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @onclick="CloseModal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="card form-card mb-4">
+                        <div class="card-body">
+                            <h6 class="section-title mt-0">Personal Information</h6>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Full Name :</label>
+                                <span>@bookvm.FULLNAME</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Phone Number :</label>
+                                @* <span>@bookvm.UserNumber</span> *@
+                                <span>
+                                    @("XXXXXX" + @bookvm.UserNumber?.Substring(@bookvm.UserNumber.Length - 4))
+                                </span>
+                            </div>
+
+                            <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <h6 class="mb-1">Room Type:</h6>
+                                <span>@bookvm.ROOM_TYPE_ID share</span>
+
+                            </section>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Duration:</label>
+
+                                @if (bookvm.DURATION_DAYS > 0)
+                                {
+                                    @if (@bookvm.DURATION_DAYS == 1)
+                                    {
+                                        <span>@bookvm.DURATION_DAYS day</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@bookvm.DURATION_DAYS days</span>
+                                    }
+
+                                }
+                                else if (bookvm.DURATION_MONTHS > 0)
+                                {
+                                    <span>@bookvm.DURATION_MONTHS months</span>
+                                }
+
+
+                            </div>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Mess Facility:</label>
+                                <span>@(bookvm.IS_MESS == 0 ? "WithOut Mess" : "With Mess")</span>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="card form-card mb-4">
+                        <div class="card-body">
+                          @*   <h6 class="section-title mt-0">Personal Information</h6> *@
+
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea rows="2" class="form-control" @bind="@bookvm.ADDRESS"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Aadhar Number</label>
+                                <input type="number" class="form-control"  @bind="@bookvm.AADHAR_number">
+                            </div>
+
+                            @* <div class="mb-3">
+                                <label class="form-label">Upload Aadhar</label>
+                                <input type="number" class="form-control" placeholder="XXXX XXXXX XXXX">
+                            </div> *@
+                            <div class="d-flex justify-content-between gap-2">
+                                <div class="mb-3" style="display: flex; flex-direction: column;">
+                                    <label class="form-label">Upload Aadhar</label>
+                                    @* <input type="file"
+                                           OnChange="@OnImageSelected"
+                                           id="aadharUpload"
+                                           accept="image/*"
+                                           capture="camera"
+                                           style="display:none;" /> *@
+                                    <InputFile OnChange="OnImageSelected"
+                                               id="aadharUpload"
+                                               accept="image/*"
+                                               hidden />
+
+                                    <label for="aadharUpload" class="btn edit-btn mt-2 w-25">
+                                        Upload Aadhar
+                                    </label>
+                                </div>
+                                <div class="text-center">
+                                    @if (!string.IsNullOrEmpty(PreviewImage))
+                                    {
+                                        <img class="food_badge" src="@PreviewImage">
+
+                                    }
+                                    else
+                                    {
+                                        <div style="border: 1px solid #ddd;padding: 5px 33px 0px;">
+                                            <i class="bi bi-image fs-3 text-muted"></i>
+                                            <p class="mb-0 fw-semibold">Preview</p>
+                                            <small class="text-muted">No Image</small>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="get-input">
+                                <label class="fs-7 mb-2">Enter User PinCode </label>
+                                <div class="d-flex justify-content-between gap-3">
+
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                                           class="form-control text-center"
+                                           value="@otp1"
+                                           @oninput="(e) => Input(e, 1)"
+                                           @onkeydown="(e) => KeyDown(e, 1)"
+                                           @ref="otpBox1" />
+
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                                           class="form-control text-center"
+                                           value="@otp2"
+                                           @oninput="(e) => Input(e, 2)"
+                                           @onkeydown="(e) => KeyDown(e, 2)"
+                                           @ref="otpBox2" />
+
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                                           class="form-control text-center"
+                                           value="@otp3"
+                                           @oninput="(e) => Input(e, 3)"
+                                           @onkeydown="(e) => KeyDown(e, 3)"
+                                           @ref="otpBox3" />
+
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                                           class="form-control text-center"
+                                           value="@otp4"
+                                           @oninput="(e) => Input(e, 4)"
+                                           @onkeydown="(e) => KeyDown(e, 4)"
+                                           @ref="otpBox4" />
+
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                                           class="form-control text-center"
+                                           value="@otp5"
+                                           @oninput="(e) => Input(e, 5)"
+                                           @onkeydown="(e) => KeyDown(e, 5)"
+                                           @ref="otpBox5" />
+
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                                           class="form-control text-center"
+                                           value="@otp6"
+                                           @oninput="(e) => Input(e, 6)"
+                                           @onkeydown="(e) => KeyDown(e, 6)"
+                                           @ref="otpBox6" />
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-2">
+                            <button class="btn btn-book-confirm" @onclick="@(() => HandleSumbit(21, @bookvm.BOOKING_ID))">Save</button>
+
+                        </div>
+                        <div class="col-6 mb-2">
+                            <button class="btn btn_cancel">Cancle</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@if (showModalcompleted == true)
+{
+    <div class="modal ">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Booking Request Details</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @onclick="CloseModal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="card form-card mb-4">
+                        <div class="card-body">
+                            <h6 class="section-title mt-0">Personal Information</h6>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Full Name :</label>
+                                <span>@bookvm.FULLNAME</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Phone Number :</label>
+                                <span>@bookvm.UserNumber</span>
+                               @*  <span>
+                                    @("XXXXXX" + @bookvm.UserNumber?.Substring(@bookvm.UserNumber.Length - 4))
+                                </span> *@
+                            </div>
+
+                            <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <h6 class="mb-1">Room Type:</h6>
+                                <span>@bookvm.ROOM_TYPE_ID share</span>
+
+                            </section>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Duration:</label>
+
+                                @if (bookvm.DURATION_DAYS > 0)
+                                {
+                                    @if (@bookvm.DURATION_DAYS == 1)
+                                    {
+                                        <span>@bookvm.DURATION_DAYS day</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@bookvm.DURATION_DAYS days</span>
+                                    }
+
+                                }
+                                else if (bookvm.DURATION_MONTHS > 0)
+                                {
+                                    <span>@bookvm.DURATION_MONTHS months</span>
+                                }
+
+
+                            </div>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Mess Facility:</label>
+                                <span>@(bookvm.IS_MESS == 0 ? "WithOut Mess" : "With Mess")</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Address:</label>
+                                <span>@bookvm.ADDRESS</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-content-center align-items-center mb-2">
+                                <label class="form-label">Aadhar Number:</label>
+                                <span>@bookvm.AADHAR_number</span>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="card form-card mb-4" style="height:250px;">
+
+
+                        <div class="text-center">
+                            <img class="aadhar_img" src="@bookvm.aadhar_image" />
+                        </div>
+
+
+                    </div>
+                    <div class="row">
+                        @* <div class="col-6 mb-2">
+                        <button class="btn btn-book-confirm" @onclick="@(() => HandleSumbit(21, @bookvm.BOOKING_ID))">Save</button>
+
+                    </div> *@
+                      @*   <div class="col-6 mb-2">
+                            <button class="btn btn_cancel">Cancle</button>
+                        </div> *@
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (showConfirmPopup == true)
+{
+    <div class="modal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+
+                <div class="modal-body text-center p-4">
+
+                    <h5 class="fw-bold mb-2">Confirm Checkout</h5>
+
+                    <p class="text-muted mb-4">
+                        Are you sure you want to mark this user as left from the hostel?
+                    </p>
+
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button class="btn btn-outline-secondary px-4"
+                                @onclick="CloseConfirmPopup">
+                            Cancel
+                        </button>
+
+                        <button class="btn btn-success px-4"
+                                @onclick="@(() => ConfirmCheckout(BookId))"
+                                @onclick:stopPropagation="true">
+                            Yes, Leave
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+
+    .modal {
+        display: block !important; /* Hidden by default */
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .edit-btn {
+        font-size: 12px;
+        width: fit-content !important;
+    }
+
+    .food_badge {
+        width: 98px;
+        height: 91px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        /* padding: 12px 4px; */
+        object-fit: fill;
+    }
+
+    .aadhar_img {
+        width: 359px;
+        height: 250px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        /* padding: 12px 4px; */
+        object-fit: fill;
+    }
+
+    .filters {
+        gap: 4px;
+        overflow-x: auto;
+        padding: 0px 3px;
+        margin-bottom: 25px;
+        scrollbar-width: none;
+        border-radius: 8px;
+        border: 1px solid #fff;
+    }
+
+
+    
+</style>
